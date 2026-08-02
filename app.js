@@ -309,13 +309,13 @@ function initPortfolioFilters() {
 const categoryGalleries = {
     human: [
         {
-            src: 'human%20potrait/cartoon%20vektor%20portrait.jpg',
+            src: 'human%20potrait/cartoon%20vektor%20portrait.webp',
             title: 'Cartoon Vector Portrait 01',
             category: 'Human Portrait',
             desc: 'High-precision cartoon vector character portrait with rich contrast and smooth shading.'
         },
         {
-            src: 'human%20potrait/cartoon%20vektor%20portrait%202.jpg',
+            src: 'human%20potrait/cartoon%20vektor%20portrait%202.webp',
             title: 'Stylized Character Vector 02',
             category: 'Human Portrait',
             desc: 'Custom stylized human vector character featuring clean node paths and modern color gradients.'
@@ -323,79 +323,79 @@ const categoryGalleries = {
     ],
     pet: [
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%202%20top.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%202%20top.webp',
             title: 'Pawpowa Pet Vector Art 02 Top',
             category: 'Pet Portrait',
             desc: 'Featured Pawpowa pet vector illustration artwork with an aesthetic color composition.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%203.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%203.webp',
             title: 'Pawpowa Pet Vector Art 03',
             category: 'Pet Portrait',
             desc: 'High-quality Pawpowa pet vector illustration artwork ideal for gifts and promotions.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%204.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%204.webp',
             title: 'Pawpowa Pet Vector Art 04',
             category: 'Pet Portrait',
             desc: 'Modern aesthetic Pawpowa pet vector portrait design.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%205.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%205.webp',
             title: 'Pawpowa Pet Vector Art 05',
             category: 'Pet Portrait',
             desc: 'Vibrant Pawpowa pet vector illustration with smooth linework.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%206.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%206.webp',
             title: 'Pawpowa Pet Vector Art 06',
             category: 'Pet Portrait',
             desc: 'Professional Pawpowa pet vector artwork craftsmanship.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%207.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%207.webp',
             title: 'Pawpowa Pet Vector Art 07',
             category: 'Pet Portrait',
             desc: 'Cute and expressive Pawpowa pet vector portrait.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%208.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%208.webp',
             title: 'Pawpowa Pet Vector Art 08',
             category: 'Pet Portrait',
             desc: 'Minimalist pop-art style Pawpowa pet vector design.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%209.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%209.webp',
             title: 'Pawpowa Pet Vector Art 09',
             category: 'Pet Portrait',
             desc: 'Pawpowa pet vector artwork ready for high-resolution canvas print.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%2010.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%2010.webp',
             title: 'Pawpowa Pet Vector Art 10',
             category: 'Pet Portrait',
             desc: 'Custom Pawpowa pet vector artwork with soft lighting details.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%2011.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%2011.webp',
             title: 'Pawpowa Pet Vector Art 11',
             category: 'Pet Portrait',
             desc: 'Detailed Pawpowa pet vector art featuring stunning eye and fur textures.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%2013.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%2013.webp',
             title: 'Pawpowa Pet Vector Art 13',
             category: 'Pet Portrait',
             desc: 'Pawpowa pet vector illustration designed for brand merchandise.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%2014.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%2014.webp',
             title: 'Pawpowa Pet Vector Art 14',
             category: 'Pet Portrait',
             desc: 'High-precision Pawpowa pet vector illustration artwork.'
         },
         {
-            src: 'pet%20potrait/instagram%20pawpowa%20porto%2015.jpg',
+            src: 'pet%20potrait/instagram%20pawpowa%20porto%2015.webp',
             title: 'Pawpowa Pet Vector Art 15',
             category: 'Pet Portrait',
             desc: 'Modern Pawpowa pet vector art design with clean linework.'
@@ -403,19 +403,19 @@ const categoryGalleries = {
     ],
     vehicle: [
         {
-            src: 'vehicle%20potrait/CAR%20VECTOR%202%20top.jpg',
+            src: 'vehicle%20potrait/CAR%20VECTOR%202%20top.webp',
             title: 'Sports Racing Car Vector',
             category: 'Vehicle Portrait',
             desc: 'Sporty racing car vector with custom rim details and dynamic body lines.'
         },
         {
-            src: 'vehicle%20potrait/CAR%20VECTOR%203.jpg',
+            src: 'vehicle%20potrait/CAR%20VECTOR%203.webp',
             title: 'Performance Car Vector',
             category: 'Vehicle Portrait',
             desc: 'Custom performance car vector rendering ready for high-resolution print and merchandise.'
         },
         {
-            src: 'feature%20work.jpg',
+            src: 'feature%20work.webp',
             title: 'Featured Supercar Vector',
             category: 'Vehicle Portrait',
             desc: 'Super detailed master supercar vector illustration with realistic light reflection effects.'
@@ -423,19 +423,19 @@ const categoryGalleries = {
     ],
     book: [
         {
-            src: 'book%20cover%20%26%20illustration/book%201%20top.jpg',
+            src: 'book%20cover%20%26%20illustration/book%201%20top.webp',
             title: 'Novel & Book Cover 01 Top',
             category: 'Novel & Book Cover',
             desc: 'Professional book cover design with commercial typography and vector illustration.'
         },
         {
-            src: 'book%20cover%20%26%20illustration/book%202.jpg',
+            src: 'book%20cover%20%26%20illustration/book%202.webp',
             title: 'Novel & Book Cover 02',
             category: 'Novel & Book Cover',
             desc: 'Modern novel cover design blending vector artwork and compelling titles.'
         },
         {
-            src: 'book%20cover%20%26%20illustration/book%203.jpg',
+            src: 'book%20cover%20%26%20illustration/book%203.webp',
             title: 'Novel & Book Cover 03',
             category: 'Novel & Book Cover',
             desc: 'Commercial book cover design and graphic packaging artwork.'
@@ -443,25 +443,25 @@ const categoryGalleries = {
     ],
     illustration: [
         {
-            src: 'book%20cover%20%26%20illustration/illustartion%20top.jpg',
+            src: 'book%20cover%20%26%20illustration/illustartion%20top.webp',
             title: 'Commercial Illustration Top',
             category: 'Commercial Illustration',
             desc: 'High-detail commercial vector illustration for publishing and digital media.'
         },
         {
-            src: 'book%20cover%20%26%20illustration/illustartion%202.jpg',
+            src: 'book%20cover%20%26%20illustration/illustartion%202.webp',
             title: 'Commercial Illustration 02',
             category: 'Commercial Illustration',
             desc: 'Creative vector illustration for books, editorials, and visual content.'
         },
         {
-            src: 'book%20cover%20%26%20illustration/illustartion%203.jpg',
+            src: 'book%20cover%20%26%20illustration/illustartion%203.webp',
             title: 'Commercial Illustration 03',
             category: 'Commercial Illustration',
             desc: 'Vector illustration artwork for editorial publishing and digital media.'
         },
         {
-            src: 'book%20cover%20%26%20illustration/illustartion%204.jpg',
+            src: 'book%20cover%20%26%20illustration/illustartion%204.webp',
             title: 'Commercial Illustration 04',
             category: 'Commercial Illustration',
             desc: 'Stylized vector illustration artwork with captivating color composition.'
@@ -469,19 +469,19 @@ const categoryGalleries = {
     ],
     social: [
         {
-            src: 'socila%20media/Jaya%20Abadi%20Gold%20logo%20top.jpg',
+            src: 'socila%20media/Jaya%20Abadi%20Gold%20logo%20top.webp',
             title: 'Jaya Abadi Gold Brand Identity Top',
             category: 'Social Media & Branding',
             desc: 'Exclusive brand identity and social media feed design for Jaya Abadi Gold.'
         },
         {
-            src: 'socila%20media/VISTARA%20LOGO%20prev.jpg',
+            src: 'socila%20media/VISTARA%20LOGO%20prev.webp',
             title: 'Vistara Logo & Brand Visual Kit',
             category: 'Social Media & Branding',
             desc: 'Logo concept and social media promo visual kit for Vistara.'
         },
         {
-            src: 'socila%20media/idoctor%20PREVIEW.jpg',
+            src: 'socila%20media/idoctor%20PREVIEW.webp',
             title: 'iDoctor Social Media Branding Kit',
             category: 'Social Media & Branding',
             desc: 'Social media promo kit and visual branding design for iDoctor.'
@@ -775,68 +775,60 @@ async function handlePackageModalSubmit(e) {
     const btn = document.getElementById('pkgSubmitBtn');
     const toast = document.getElementById('toast');
 
-    const name = document.getElementById('pkgName').value.trim();
-    const email = document.getElementById('pkgEmail').value.trim();
-    const message = document.getElementById('pkgMessage').value.trim();
+    const name = document.getElementById('pkgName') ? document.getElementById('pkgName').value.trim() : 'Client';
+    const email = document.getElementById('pkgEmail') ? document.getElementById('pkgEmail').value.trim() : '';
+    const pkgMsgElem = document.getElementById('pkgMessage');
+    const message = pkgMsgElem ? pkgMsgElem.value.trim() : 'Package Inquiry from website popup.';
 
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
     const recipientEmail = "studiomadex1@gmail.com";
     const subject = `[Package Order] ${activePackageName} (${activePackagePrice}) - ${name}`;
 
     if (btn) {
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending Direct Email...';
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Opening Email App...';
         btn.disabled = true;
     }
 
     let fileDetailText = "";
     if (modalFileObject) {
         let sizeStr = modalFileObject.size < 1024 * 1024 ? (modalFileObject.size / 1024).toFixed(1) + ' KB' : (modalFileObject.size / (1024 * 1024)).toFixed(2) + ' MB';
-        fileDetailText = `🖼️ Reference File: ${modalFileObject.name} (${sizeStr})\n`;
+        fileDetailText = `• Reference File: ${modalFileObject.name} (${sizeStr})\n`;
     }
 
-    const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform";
-
-    let emailBody = `Hello MadCreative,\n\n` +
-                    `I would like to order the following design package:\n\n` +
-                    `📦 Selected Package: ${activePackageName} (${activePackagePrice})\n` +
-                    `💳 Payment Preference: ${payment}\n` +
-                    `📌 Full Name: ${name}\n` +
-                    `✉️ Sender Email: ${email}\n` +
-                    `\n📝 Project Brief / Requirements:\n${message}\n\n` +
-                    `📋 GOOGLE FORM ORDER & PHOTO UPLOAD LINK:\n` +
-                    `${googleFormUrl}\n\n` +
+    let emailBody = `Dear MadCreative Team,\n\n` +
+                    `I am writing to inquire about ordering a design service package from your studio. Please find my order request details below:\n\n` +
+                    `📌 CLIENT & ORDER SUMMARY\n` +
                     `--------------------------------------------------\n` +
-                    `🛡️ OFFICIAL PRODUCTION POLICY:\n` +
-                    `Production starts upon 50% Down Payment or 100% Upfront via PayPal/Bank.\n` +
-                    `Final vector master files delivered upon full settlement.\n\n`;
+                    `• Client Name       : ${name}\n` +
+                    `• Email Address     : ${email}\n` +
+                    `• Selected Package  : ${activePackageName} (${activePackagePrice})\n\n` +
+                    `📋 NEXT STEPS & REFERENCE UPLOAD\n` +
+                    `--------------------------------------------------\n` +
+                    `To submit reference images and complete your project brief, please access our official client order form:\n\n` +
+                    `https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header\n\n` +
+                    `We will review your submission and contact you regarding project timelines and payment arrangements.\n\n` +
+                    `💬 DIRECT CONTACT CHANNELS\n` +
+                    `--------------------------------------------------\n` +
+                    `• WhatsApp : https://wa.me/6287834941522 (+62 878-3494-1522)\n` +
+                    `• Telegram : https://t.me/monverloren (@monverloren)\n` +
+                    `• Email    : studiomadex1@gmail.com\n\n` +
+                    `Sincerely,\n` +
+                    `${name}`;
 
-    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-
-    if (modalFileObject) {
-        if (isMobile) {
-            emailBody += `💡 NOTE: Reference photo '${modalFileObject.name}' is attached & sent directly to studio email via background form.\n• Tap the Paperclip 📎 icon in your email app if you wish to attach extra photos.`;
-        } else {
-            emailBody += `💡 NOTE: Your reference photo '${modalFileObject.name}' has been copied to your Clipboard!\n• Desktop: Press Ctrl+V (Paste) in Gmail to attach.`;
-        }
-    }
-
-    // Try Clipboard API (Desktop image copy / Mobile text fallback)
+    // Try Clipboard API (Desktop image copy / Mobile text fallback) safely
     if (modalFileObject && navigator.clipboard) {
-        if (!isMobile && window.ClipboardItem) {
-            try {
+        try {
+            if (!isMobile && window.ClipboardItem) {
                 const pngBlob = await convertFileToPngBlob(modalFileObject);
                 if (pngBlob) {
                     const item = new ClipboardItem({ 'image/png': pngBlob });
                     await navigator.clipboard.write([item]);
                 }
-            } catch (err) {
-                console.log('Desktop clipboard copy notice:', err);
-            }
-        } else if (navigator.clipboard.writeText) {
-            try {
+            } else if (navigator.clipboard.writeText) {
                 await navigator.clipboard.writeText(`Reference File: ${modalFileObject.name}`);
-            } catch (err) {
-                console.log('Mobile text clipboard notice:', err);
             }
+        } catch (err) {
+            console.log('Clipboard notice:', err);
         }
     }
 
@@ -870,7 +862,10 @@ async function handlePackageModalSubmit(e) {
         if (isMobile) {
             window.location.href = mailtoUrl;
         } else {
-            window.open(gmailUrl, '_blank');
+            const win = window.open(gmailUrl, '_blank');
+            if (!win || win.closed || typeof win.closed === 'undefined') {
+                window.location.href = mailtoUrl;
+            }
         }
         closePackageModal();
 
@@ -969,56 +964,59 @@ async function handleFormSubmit(e) {
     const service = document.getElementById('formService').value;
     const message = document.getElementById('formMessage').value.trim();
 
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
     const recipientEmail = "studiomadex1@gmail.com";
     const subject = `[Project Inquiry] ${service} - ${name}`;
+
+    if (btn) {
+        btn.innerHTML = isMobile
+            ? '<i class="fa-solid fa-spinner fa-spin"></i> Opening Email App...'
+            : '<i class="fa-solid fa-spinner fa-spin"></i> Opening Gmail...';
+        btn.disabled = true;
+    }
 
     let fileDetailText = "";
     if (selectedFileObject) {
         let sizeStr = selectedFileObject.size < 1024 * 1024 ? (selectedFileObject.size / 1024).toFixed(1) + ' KB' : (selectedFileObject.size / (1024 * 1024)).toFixed(2) + ' MB';
-        fileDetailText = `🖼️ Reference File: ${selectedFileObject.name} (${sizeStr})\n`;
+        fileDetailText = `• Reference File: ${selectedFileObject.name} (${sizeStr})\n`;
     }
 
-    const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform";
-
-    let emailBody = `Hello MadCreative,\n\n` +
-                    `I would like to start a new design project:\n\n` +
-                    `📌 Full Name: ${name}\n` +
-                    `✉️ Sender Email: ${email}\n` +
-                    `🎯 Service Category: ${service}\n` +
-                    `\n📝 Message Details / Brief:\n${message}\n\n` +
-                    `📋 GOOGLE FORM ORDER & PHOTO UPLOAD LINK:\n` +
-                    `${googleFormUrl}\n\n` +
-                    `--------------------------------------------------\n`;
-
-    // Detect mobile device
-    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-
-    if (selectedFileObject) {
-        if (isMobile) {
-            emailBody += `💡 NOTE: Reference photo '${selectedFileObject.name}' is attached & sent directly to studio email via background form.\n• Tap the Paperclip 📎 icon in your email app if you wish to attach extra photos.`;
-        } else {
-            emailBody += `💡 NOTE: Your reference photo '${selectedFileObject.name}' has been copied to your Clipboard!\n• Desktop: Press Ctrl+V (Paste) in Gmail to attach.`;
-        }
-    }
+    let emailBody = `Dear MadCreative Team,\n\n` +
+                    `I am writing to submit a project inquiry for your design services. Please find my inquiry details below:\n\n` +
+                    `📌 PROJECT INQUIRY SUMMARY\n` +
+                    `--------------------------------------------------\n` +
+                    `• Client Name       : ${name}\n` +
+                    `• Email Address     : ${email}\n` +
+                    `• Service Category  : ${service}\n\n` +
+                    `📝 PROJECT BRIEF:\n` +
+                    `${message}\n\n` +
+                    `📋 NEXT STEPS & REFERENCE UPLOAD\n` +
+                    `--------------------------------------------------\n` +
+                    `To submit reference images and complete your project brief, please access our official client order form:\n\n` +
+                    `https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header\n\n` +
+                    `We will review your submission and contact you regarding project timelines and payment arrangements.\n\n` +
+                    `💬 DIRECT CONTACT CHANNELS\n` +
+                    `--------------------------------------------------\n` +
+                    `• WhatsApp : https://wa.me/6287834941522 (+62 878-3494-1522)\n` +
+                    `• Telegram : https://t.me/monverloren (@monverloren)\n` +
+                    `• Email    : studiomadex1@gmail.com\n\n` +
+                    `Sincerely,\n` +
+                    `${name}`;
 
     // Auto-copy reference image file to Clipboard (Desktop) / text fallback (Mobile)
     if (selectedFileObject && navigator.clipboard) {
-        if (!isMobile && window.ClipboardItem) {
-            try {
+        try {
+            if (!isMobile && window.ClipboardItem) {
                 const pngBlob = await convertFileToPngBlob(selectedFileObject);
                 if (pngBlob) {
                     const item = new ClipboardItem({ 'image/png': pngBlob });
                     await navigator.clipboard.write([item]);
                 }
-            } catch (err) {
-                console.log('Desktop clipboard copy notice:', err);
-            }
-        } else if (navigator.clipboard.writeText) {
-            try {
+            } else if (navigator.clipboard.writeText) {
                 await navigator.clipboard.writeText(`Reference File: ${selectedFileObject.name}`);
-            } catch (err) {
-                console.log('Mobile text clipboard notice:', err);
             }
+        } catch (err) {
+            console.log('Clipboard notice:', err);
         }
     }
 
@@ -1048,13 +1046,6 @@ async function handleFormSubmit(e) {
 
     // Native Email App URL (Mobile)
     const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-
-    if (btn) {
-        btn.innerHTML = isMobile
-            ? '<i class="fa-solid fa-spinner fa-spin"></i> Opening Email App...'
-            : '<i class="fa-solid fa-spinner fa-spin"></i> Opening Gmail...';
-        btn.disabled = true;
-    }
 
     setTimeout(() => {
         if (isMobile) {
