@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MadCreative — Senior Graphic Designer & Vector Specialist</title>
+    <meta name="description"
+        content="Official portfolio of MadCreative, Senior Graphic Designer and Vector Specialist. Expert in Vector Illustration, Car Vector Art, Brand Identity, Social Media Kits, and Book Covers.">
+    <meta name="author" content="MadCreative">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logoweb.png">
+    <link rel="apple-touch-icon" href="logoweb.png">
+
+    <!-- Critical Resource Preload & DNS Prefetch -->
+    <link rel="preload" href="logoweb.png" as="image" fetchpriority="high">
+    <link rel="preload" href="feature work.jpg" as="image" fetchpriority="high">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+    <!-- Google Fonts - Apple macOS / iOS Minimalist Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dark-theme">
+
+    <!-- Background Dynamic Canvas & Glow Orbs -->
+    <div class="bg-effects">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#hero" class="brand-logo">
+                <img src="logoweb.png" alt="MadCreative Logo" class="site-logo-img">
+                <span class="logo-text">MadCreative<span class="accent-dot">.</span></span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link active">Home</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Dark Light Theme"
+                    title="Switch Theme">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <a href="#contact" class="btn btn-primary btn-glow btn-sm">
+                    <span>Start Project</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="status-badge" data-aos="fade-down">
+                    <span class="pulse-dot"></span>
+                    <span>Available for Freelance & Full-time Projects</span>
+                </div>
+
+                <h1 class="hero-title" data-reveal="up">
+                    Mastering <span id="typedText" class="gradient-text">Vector Precision</span><span
+                        class="type-cursor">|</span> <br>& Creative Brand Identity.
+                </h1>
+
+                <p class="hero-description" data-reveal="up" data-delay="100">
+                    <strong>Make A Difference.</strong><br>
+                    We create thoughtful designs that help brands stand out, tell meaningful stories, and leave a
+                    lasting impression.
+                </p>
+
+                <div class="hero-buttons" data-reveal="up" data-delay="200">
+                    <a href="#portfolio" class="btn btn-primary btn-glow btn-bounce">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>View My Work</span>
+                    </a>
+                    <a href="#contact" class="btn btn-outline btn-bounce">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Get In Touch</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats" data-reveal="up" data-delay="300">
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="350">0</h3><span class="stat-plus">+</span>
+                        <p>Projects Done</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="99">0</h3><span class="stat-plus">%</span>
+                        <p>Client Satisfaction</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="5">0</h3><span class="stat-plus">+ Yrs</span>
+                        <p>Experience</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Feature Card Showcase -->
+            <div class="hero-visual">
+                <div class="tilt-card-wrapper">
+                    <div class="tilt-card" id="heroTiltCard">
+                        <div class="card-badge"><i class="fa-solid fa-star"></i> Featured Artwork</div>
+                        <div class="card-image-holder">
+                            <img src="feature work.jpg" alt="MadCreative Featured Artwork Showcase"
+                                class="hero-featured-img">
+                            <div class="card-overlay">
+                                <h3>Featured Vector Masterpiece</h3>
+                                <p>CorelDRAW & Adobe Illustrator • 100% Precision Vector</p>
+                            </div>
+                        </div>
+                        <div class="card-footer-info">
+                            <div class="author-mini">
+                                <img src="avatar.png" alt="MadCreative Avatar" class="mini-avatar">
+                                <div>
+                                    <h4>MadCreative</h4>
+                                    <span>Vector Illustration Master</span>
+                                </div>
+                            </div>
+                            <button class="quick-view-btn"
+                                onclick="openLightbox('feature work.jpg', 'Featured Vector Masterpiece', 'Precision Vector Artwork', 'Super detailed master vector illustration artwork crafted with node precision in CorelDRAW & Adobe Illustrator.')">
+                                <i class="fa-solid fa-expand"></i> Detail
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Floating Accent Badges -->
+                    <div class="floating-badge badge-1">
+                        <i class="fa-solid fa-check-double"></i>
+                        <div>
+                            <strong>100% Scalable</strong>
+                            <span>Vector Resolution</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Hero Bottom: Brands & Clients Handled (Bigger Cards) -->
+            <!-- Hero Bottom: Brands & Clients Handled (Bigger Cards with Live Links & Logos) -->
+            <div class="hero-brands-container" data-reveal="up">
+                <div class="brands-section-header">
+                    <span class="clients-subtitle"><i class="fa-solid fa-handshake-simple"></i> BRANDS & CLIENTS
+                        HANDLED</span>
+                </div>
+                <div class="hero-brands-grid">
+                    <a href="https://mypetframe.co.uk/" target="_blank" rel="noopener noreferrer"
+                        class="hero-brand-card">
+                        <div class="brand-card-icon">
+                            <img src="https://www.google.com/s2/favicons?domain=mypetframe.co.uk&sz=128"
+                                alt="My Pet Frame Logo" class="brand-logo-img">
+                        </div>
+                        <div class="brand-card-content">
+                            <h4>MPF (My Pet Frame) <i
+                                    class="fa-solid fa-arrow-up-right-from-square external-link-icon"></i></h4>
+                            <p>Handmade Artworks & Custom Pet Frame Vector Art Specialist</p>
+                        </div>
+                        <span class="brand-card-badge"><i class="fa-solid fa-globe"></i> mypetframe.co.uk</span>
+                    </a>
+
+                    <a href="https://tangentsbrand.com/" target="_blank" rel="noopener noreferrer"
+                        class="hero-brand-card">
+                        <div class="brand-card-icon">
+                            <img src="https://www.google.com/s2/favicons?domain=tangentsbrand.com&sz=128"
+                                alt="Tangents Brand Logo" class="brand-logo-img">
+                        </div>
+                        <div class="brand-card-content">
+                            <h4>Tangents Brand <i class="fa-solid fa-arrow-up-right-from-square external-link-icon"></i>
+                            </h4>
+                            <p>Visual Brand Identity, Apparel & Vector Art Merchandise</p>
+                        </div>
+                        <span class="brand-card-badge"><i class="fa-solid fa-globe"></i> tangentsbrand.com</span>
+                    </a>
+
+                    <a href="https://www.fiverr.com/s/o8DAevX" target="_blank" rel="noopener noreferrer"
+                        class="hero-brand-card">
+                        <div class="brand-card-icon">
+                            <img src="https://www.google.com/s2/favicons?domain=fiverr.com&sz=128"
+                                alt="Fiverr Verified Logo" class="brand-logo-img">
+                        </div>
+                        <div class="brand-card-content">
+                            <h4>115+ Global Fiverr Clients <i
+                                    class="fa-solid fa-arrow-up-right-from-square external-link-icon"></i></h4>
+                            <p>Worldwide Orders Across USA, UK & European Market</p>
+                        </div>
+                        <span class="brand-card-badge"><i class="fa-solid fa-award"></i> 4.9 ★ Fiverr Rating</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Portfolio Section (4 Compact Category Showcase Cards) -->
+    <section class="portfolio-section section-padding alt-bg" id="portfolio">
+        <div class="container">
+            <div class="section-header text-center" data-reveal="up">
+                <span class="section-subtitle">PORTFOLIO GALLERY</span>
+                <h2 class="section-title">Selected Vector Works</h2>
+                <p class="section-description">High-precision vector illustrations, brand identities, and commercial
+                    design projects.</p>
+            </div>
+
+            <!-- Top Works Portfolio Grid (6 Categories in 3x2 Layout) -->
+            <div class="portfolio-grid" id="portfolioGrid">
+
+                <!-- 1. HUMAN PORTRAIT TOP WORK -->
+                <div class="portfolio-card" data-category="human" data-is-top="true" onclick="openCategoryLightbox('human', 0)" style="cursor: pointer;">
+                    <div class="portfolio-img-box">
+                        <img src="human%20potrait/cartoon%20vektor%20portrait.jpg" alt="Cartoon Vector Portrait Art"
+                            loading="lazy" decoding="async">
+                        <div class="portfolio-overlay">
+                            <span class="category-badge">Human Portrait</span>
+                            <h3>Cartoon Vector Portrait</h3>
+                            <p>CorelDRAW & Adobe Illustrator • Vector Character</p>
+                            <button class="view-details-btn" onclick="event.stopPropagation(); openCategoryLightbox('human', 0)">
+                                <i class="fa-solid fa-layer-group"></i> View Details & All Works (2)
+                            </button>
+                        </div>
+                    </div>
+                    <div class="portfolio-meta">
+                        <h4>Cartoon Vector Portrait</h4>
+                        <span><i class="fa-solid fa-user"></i> Human Portrait</span>
+                    </div>
+                </div>
+
+                <!-- 2. PET PORTRAIT TOP WORK -->
+                <div class="portfolio-card" data-category="pet" data-is-top="true" onclick="openCategoryLightbox('pet', 0)" style="cursor: pointer;">
+                    <div class="portfolio-img-box">
+                        <img src="pet%20potrait/instagram%20pawpowa%20porto%202%20top.jpg"
+                            alt="Pawpowa Pet Vector Art 02 Top" loading="lazy" decoding="async">
+                        <div class="portfolio-overlay">
+                            <span class="category-badge">Pet Portrait</span>
+                            <h3>Pawpowa Pet Vector Art</h3>
+                            <p>Aesthetic & High-Conversion Pet Art (13 Artworks)</p>
+                            <button class="view-details-btn" onclick="event.stopPropagation(); openCategoryLightbox('pet', 0)">
+                                <i class="fa-solid fa-layer-group"></i> View Details & All Works (13)
+                            </button>
+                        </div>
+                    </div>
+                    <div class="portfolio-meta">
+                        <h4>Pawpowa Pet Vector Art</h4>
+                        <span><i class="fa-solid fa-paw"></i> Pet Portrait (13 Artworks)</span>
+                    </div>
+                </div>
+
+                <!-- 3. VEHICLE PORTRAIT TOP WORK -->
+                <div class="portfolio-card" data-category="vehicle" data-is-top="true" onclick="openCategoryLightbox('vehicle', 0)" style="cursor: pointer;">
+                    <div class="portfolio-img-box">
+                        <img src="vehicle%20potrait/CAR%20VECTOR%202%20top.jpg" alt="Sports Racing Car Vector"
+                            loading="lazy" decoding="async">
+                        <div class="portfolio-overlay">
+                            <span class="category-badge">Vehicle Portrait</span>
+                            <h3>Sports Racing Car Vector</h3>
+                            <p>Precision Mesh & Body Highlights</p>
+                            <button class="view-details-btn" onclick="event.stopPropagation(); openCategoryLightbox('vehicle', 0)">
+                                <i class="fa-solid fa-layer-group"></i> View Details & All Works (3)
+                            </button>
+                        </div>
+                    </div>
+                    <div class="portfolio-meta">
+                        <h4>Sports Racing Car Vector</h4>
+                        <span><i class="fa-solid fa-car"></i> Vehicle Portrait</span>
+                    </div>
+                </div>
+
+                <!-- 4. NOVEL & BOOK COVER TOP WORK -->
+                <div class="portfolio-card" data-category="book" data-is-top="true" onclick="openCategoryLightbox('book', 0)" style="cursor: pointer;">
+                    <div class="portfolio-img-box">
+                        <img src="book%20cover%20%26%20illustration/book%201%20top.jpg" alt="Novel & Book Cover 01 Top"
+                            loading="lazy" decoding="async">
+                        <div class="portfolio-overlay">
+                            <span class="category-badge">Novel & Book Cover</span>
+                            <h3>Novel & Book Cover</h3>
+                            <p>Commercial Typography & Vector Covers (3 Artworks)</p>
+                            <button class="view-details-btn" onclick="event.stopPropagation(); openCategoryLightbox('book', 0)">
+                                <i class="fa-solid fa-layer-group"></i> View Details & All Works (3)
+                            </button>
+                        </div>
+                    </div>
+                    <div class="portfolio-meta">
+                        <h4>Novel & Book Cover</h4>
+                        <span><i class="fa-solid fa-book-open"></i> 3 Book Cover Artworks</span>
+                    </div>
+                </div>
+
+                <!-- 5. COMMERCIAL ILLUSTRATION TOP WORK -->
+                <div class="portfolio-card" data-category="illustration" data-is-top="true" onclick="openCategoryLightbox('illustration', 0)" style="cursor: pointer;">
+                    <div class="portfolio-img-box">
+                        <img src="book%20cover%20%26%20illustration/illustartion%20top.jpg"
+                            alt="Commercial Illustration" loading="lazy" decoding="async">
+                        <div class="portfolio-overlay">
+                            <span class="category-badge">Commercial Illustration</span>
+                            <h3>Commercial Illustration</h3>
+                            <p>High-Precision Detail Illustration (4 Artworks)</p>
+                            <button class="view-details-btn" onclick="event.stopPropagation(); openCategoryLightbox('illustration', 0)">
+                                <i class="fa-solid fa-layer-group"></i> View Details & All Works (4)
+                            </button>
+                        </div>
+                    </div>
+                    <div class="portfolio-meta">
+                        <h4>Commercial Illustration</h4>
+                        <span><i class="fa-solid fa-wand-magic-sparkles"></i> 4 Vector Illustration Artworks</span>
+                    </div>
+                </div>
+
+                <!-- 6. SOCIAL MEDIA & BRANDING TOP WORK -->
+                <div class="portfolio-card" data-category="social" data-is-top="true" onclick="openCategoryLightbox('social', 0)" style="cursor: pointer;">
+                    <div class="portfolio-img-box">
+                        <img src="socila%20media/Jaya%20Abadi%20Gold%20logo%20top.jpg"
+                            alt="Social Media & Branding Top Work" loading="lazy" decoding="async">
+                        <div class="portfolio-overlay">
+                            <span class="category-badge">Social Media & Branding</span>
+                            <h3>Social Media & Branding Kits</h3>
+                            <p>Brand Logos, Feed Layouts & Story Kits (3 Artworks)</p>
+                            <button class="view-details-btn" onclick="event.stopPropagation(); openCategoryLightbox('social', 0)">
+                                <i class="fa-solid fa-layer-group"></i> View Details & All Works (3)
+                            </button>
+                        </div>
+                    </div>
+                    <div class="portfolio-meta">
+                        <h4>Social Media & Branding Kits</h4>
+                        <span><i class="fa-solid fa-hashtag"></i> 3 Branding & Feed Artworks</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section section-padding " id="testimonials">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">CLIENT REVIEWS</span>
+                <h2 class="section-title">What Clients Say</h2>
+                <p class="section-description">Authentic reviews from global and local clients satisfied with
+                    MadCreative's design craft.</p>
+            </div>
+
+            <div class="fiverr-banner-box">
+                <div class="fiverr-badge-content">
+                    <div class="fiverr-logo-wrap">
+                        <span class="fiverr-pill">Fiverr Verified</span>
+                        <h3><i class="fa-solid fa-briefcase"></i> Official Fiverr Rating & Profile</h3>
+                        <div class="fiverr-stars-row">
+                            <span class="score">4.9</span>
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="review-count">(115+ Orders)</span>
+                        </div>
+                    </div>
+                    <div class="fiverr-action">
+                        <a href="https://www.fiverr.com/madvektor?public_mode=true" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-primary btn-glow btn-fiverr">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>View Official Profile & Reviews on Fiverr</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Fiverr
+                            Order</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "WOWEEEEEE!!! I got top form material, and since this is part 1 of a four part project, they
+                        gave me a preview of what the next three parts can look like. Top rate seller!!!!!!!!!!"
+                    </p>
+                    <div class="client-info">
+                        <div class="client-avatar-text">K</div>
+                        <div>
+                            <h4>kougetsukanchou</h4>
+                            <span>Repeat Client (United States)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Fiverr
+                            Order</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "This seller has absolutely STELLAR work product!!!! Second gig, will be coming back for more!!"
+                    </p>
+                    <div class="client-info">
+                        <div class="client-avatar-text">K</div>
+                        <div>
+                            <h4>kougetsukanchou</h4>
+                            <span>Repeat Client (United States)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Fiverr
+                            Order</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "Truly awesome work! Thank you so much for coming through with this!"
+                    </p>
+                    <div class="client-info">
+                        <div class="client-avatar-text">K</div>
+                        <div>
+                            <h4>kougetsukanchou</h4>
+                            <span>Repeat Client (United States)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section section-padding" id="about">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">ABOUT MADCREATIVE</span>
+                <h2 class="section-title">Visual Stylist & Precision Vector Artist</h2>
+                <p class="section-description">Crafting high-precision vector artwork & brand identities that make a
+                    lasting impression.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-image-column">
+                    <div class="about-image-frame" id="aboutTiltFrame">
+                        <img src="avatar.png" alt="MadCreative Graphic Designer Profile" class="about-profile-img">
+                        <div class="experience-card">
+                            <h2>5+</h2>
+                            <p>Years of Experience</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-content-column">
+                    <h3 class="about-heading">Crafting Distinctive & High-Impact Visuals</h3>
+                    <p class="about-bio">
+                        <strong>MadCreative</strong> is a professional graphic design studio specializing in
+                        high-precision vector illustrations, vehicle art, brand identities, and commercial digital kits.
+                        Every design is built from scratch with pure vector node accuracy, ensuring 100% scalability
+                        across print and digital platforms.
+                    </p>
+
+                    <div class="about-highlights">
+                        <div class="highlight-box">
+                            <i class="fa-solid fa-bolt"></i>
+                            <div>
+                                <h4>Fast & On-Time Turnaround</h4>
+                                <p>Strict commitment to agreed delivery deadlines.</p>
+                            </div>
+                        </div>
+                        <div class="highlight-box">
+                            <i class="fa-solid fa-file-export"></i>
+                            <div>
+                                <h4>Comprehensive Master Formats</h4>
+                                <p>Master Vector (AI, CDR, EPS, SVG) + HD PNG/JPG.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-software-block">
+                        <span class="software-label"><i class="fa-solid fa-laptop-code"></i> Core Software & Design
+                            Tools:</span>
+                        <div class="software-icons">
+                            <div class="software-icon-btn" title="CorelDRAW Vector Specialist">
+                                <img src="coreldraw.png" alt="CorelDRAW Vector Specialist">
+                            </div>
+                            <div class="software-icon-btn" title="Adobe Photoshop">
+                                <img src="Photoshop-logo.png" alt="Adobe Photoshop" class="ps-logo-img">
+                            </div>
+                            <div class="software-icon-btn" title="Affinity Designer">
+                                <img src="Affinity%20logo.webp" alt="Affinity Designer">
+                            </div>
+                            <div class="software-icon-btn" title="Infinite Painter Mobile & Studio Art">
+                                <img src="infinite_painter.png" alt="Infinite Painter">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing / Package Section -->
+    <section class="pricing-section section-padding" id="pricing">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">PRICING PACKAGES</span>
+                <h2 class="section-title">Transparent Service Packages</h2>
+                <p class="section-description">Flexible options tailored to your project scale and business
+                    requirements.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Package 1: Human Portrait ($10) -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Human Portrait Pack</h3>
+                        <p>Cartoon & Stylized Human Character Vector</p>
+                        <div class="price">
+                            <span class="currency">USD</span>
+                            <span class="amount">$10</span>
+                            <span class="period">/ artwork</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 1 Detailed Human Vector Character</li>
+                        <li><i class="fa-solid fa-check"></i> Node-Level Precision & Shading</li>
+                        <li><i class="fa-solid fa-check"></i> Vector Master File (AI / CDR)</li>
+                        <li><i class="fa-solid fa-check"></i> Export 4K PNG (Transparent) & JPG</li>
+                        <li><i class="fa-solid fa-clock"></i> 1-2 Days Fast Delivery</li>
+                    </ul>
+                    <div class="pricing-actions">
+                        <button type="button" class="btn btn-primary btn-glow btn-block"
+                            onclick="openPackageModal('Human Portrait Pack', '$10 USD')">
+                            <i class="fa-solid fa-paper-plane"></i> Order Package ($10)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Package 2: Pet Portrait ($8) -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Pawpowa Pet Art Pack</h3>
+                        <p>Aesthetic & Realistic Pet Vector Artwork</p>
+                        <div class="price">
+                            <span class="currency">USD</span>
+                            <span class="amount">$8</span>
+                            <span class="period">/ artwork</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 1 High-Detail Pet Artwork</li>
+                        <li><i class="fa-solid fa-check"></i> Lifelike Fur & Eye Texture</li>
+                        <li><i class="fa-solid fa-check"></i> High-Res Framed Print File</li>
+                        <li><i class="fa-solid fa-check"></i> Vector Master Files (AI / CDR)</li>
+                        <li><i class="fa-solid fa-clock"></i> 1-2 Days Delivery</li>
+                    </ul>
+                    <div class="pricing-actions">
+                        <button type="button" class="btn btn-primary btn-glow btn-block"
+                            onclick="openPackageModal('Pawpowa Pet Art Pack', '$8 USD')">
+                            <i class="fa-solid fa-paper-plane"></i> Order Package ($8)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Package 3: Vehicle Portrait ($15 - Featured) -->
+                <div class="pricing-card featured">
+                    <div class="pricing-header">
+                        <div class="popular-ribbon"><i class="fa-solid fa-fire"></i> MOST POPULAR</div>
+                        <h3>Vehicle Vector Pack</h3>
+                        <p>Supercar, Racing & Classic Vehicle Mesh</p>
+                        <div class="price">
+                            <span class="currency">USD</span>
+                            <span class="amount">$15</span>
+                            <span class="period">/ artwork</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 1 Precision Vehicle Vector Rendering</li>
+                        <li><i class="fa-solid fa-check"></i> Custom Wheels & Body Highlights</li>
+                        <li><i class="fa-solid fa-check"></i> Ready for Merchandising & T-Shirt Print</li>
+                        <li><i class="fa-solid fa-check"></i> Complete Vector Master (AI, CDR, SVG)</li>
+                        <li><i class="fa-solid fa-clock"></i> 2-3 Days Delivery</li>
+                    </ul>
+                    <div class="pricing-actions">
+                        <button type="button" class="btn btn-primary btn-glow btn-block"
+                            onclick="openPackageModal('Vehicle Vector Pack', '$15 USD')">
+                            <i class="fa-solid fa-paper-plane"></i> Order Package ($15)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Package 4: Book Cover ($35) -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Novel & Book Cover Pack</h3>
+                        <p>Commercial Cover Layout & Typography</p>
+                        <div class="price">
+                            <span class="currency">USD</span>
+                            <span class="amount">$35</span>
+                            <span class="period">/ cover</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Front, Spine & Back Cover Design</li>
+                        <li><i class="fa-solid fa-check"></i> Commercial Font & Layout Selection</li>
+                        <li><i class="fa-solid fa-check"></i> Realistic 3D Presentation Mockup</li>
+                        <li><i class="fa-solid fa-check"></i> Print-Ready Files (CMYK + Bleed)</li>
+                        <li><i class="fa-solid fa-clock"></i> 2-3 Days Delivery</li>
+                    </ul>
+                    <div class="pricing-actions">
+                        <button type="button" class="btn btn-primary btn-glow btn-block"
+                            onclick="openPackageModal('Novel & Book Cover Pack', '$35 USD')">
+                            <i class="fa-solid fa-paper-plane"></i> Order Package ($35)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Package 5: Illustration ($25) -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Commercial Illustration</h3>
+                        <p>Editorial & Publishing Vector Artwork</p>
+                        <div class="price">
+                            <span class="currency">USD</span>
+                            <span class="amount">$25</span>
+                            <span class="period">/ illustration</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Custom Storyline Vector Illustration</li>
+                        <li><i class="fa-solid fa-check"></i> High Node Precision & Color Composition</li>
+                        <li><i class="fa-solid fa-check"></i> Unlimited Scalable Vector Files</li>
+                        <li><i class="fa-solid fa-check"></i> Commercial Usage License</li>
+                        <li><i class="fa-solid fa-clock"></i> 3-4 Days Delivery</li>
+                    </ul>
+                    <div class="pricing-actions">
+                        <button type="button" class="btn btn-primary btn-glow btn-block"
+                            onclick="openPackageModal('Commercial Illustration', '$25 USD')">
+                            <i class="fa-solid fa-paper-plane"></i> Order Package ($25)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Package 6: Social Media ($40) -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Social Media & Branding Kit</h3>
+                        <p>Logos, Feed Layouts & Story Kits</p>
+                        <div class="price">
+                            <span class="currency">USD</span>
+                            <span class="amount">$40</span>
+                            <span class="period">/ package</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Distinctive Brand Logo Concept + Guidelines</li>
+                        <li><i class="fa-solid fa-check"></i> Seamless Instagram Feed Grid & Story Covers</li>
+                        <li><i class="fa-solid fa-check"></i> Editable Vector & Graphic Templates</li>
+                        <li><i class="fa-solid fa-check"></i> Ready-to-Upload High Quality Assets</li>
+                        <li><i class="fa-solid fa-clock"></i> 3-5 Days Delivery</li>
+                    </ul>
+                    <div class="pricing-actions">
+                        <button type="button" class="btn btn-primary btn-glow btn-block"
+                            onclick="openPackageModal('Social Media & Branding Kit', '$40 USD')">
+                            <i class="fa-solid fa-paper-plane"></i> Order Package ($40)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section section-padding alt-bg" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info-col">
+                    <span class="section-subtitle">GET IN TOUCH</span>
+                    <h2 class="section-title">Let's Work Together!</h2>
+                    <p class="contact-desc">
+                        Have an exciting design project or need a brand identity consultation? Feel free to reach out. I
+                        am ready to turn your visual ideas into reality!
+                    </p>
+
+                    <div class="contact-cards-list">
+                        <a href="mailto:studiomadex1@gmail.com" class="contact-item-card">
+                            <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <span>Direct Email</span>
+                                <h4>studiomadex1@gmail.com</h4>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/6287834941522" target="_blank" class="contact-item-card contact-wa-card">
+                            <div class="icon-box icon-wa"><i class="fa-brands fa-whatsapp"></i></div>
+                            <div>
+                                <span>WhatsApp Direct Chat</span>
+                                <h4>+62 878-3494-1522</h4>
+                            </div>
+                        </a>
+
+                        <div class="contact-item-card">
+                            <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <span>Studio Location</span>
+                                <h4>Indonesia (Available Worldwide Remote)</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links-box">
+                        <span>Follow Social Media:</span>
+                        <div class="social-icons">
+                            <a href="https://www.instagram.com/monverloren/" target="_blank" rel="noopener noreferrer"
+                                title="Instagram (@monverloren)" aria-label="Instagram (@monverloren)"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.shutterstock.com/g/Monstation" target="_blank"
+                                rel="noopener noreferrer" title="Shutterstock Portfolio (@Monstation)"
+                                aria-label="Shutterstock Portfolio (@Monstation)"><i
+                                    class="fa-solid fa-layer-group"></i></a>
+                            <a href="https://github.com/mamankhoiruman" target="_blank" rel="noopener noreferrer"
+                                title="GitHub (@mamankhoiruman)" aria-label="GitHub (@mamankhoiruman)"><i
+                                    class="fa-brands fa-github"></i></a>
+                            <a href="https://www.fiverr.com/madvektor?public_mode=true" target="_blank"
+                                rel="noopener noreferrer" title="Fiverr Profile (@madvektor)"
+                                aria-label="Fiverr Profile (@madvektor)"><i class="fa-solid fa-briefcase"></i></a>
+                            <a href="https://wa.me/6287834941522" target="_blank" rel="noopener noreferrer"
+                                title="WhatsApp Chat" aria-label="WhatsApp Chat"><i
+                                    class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-col">
+                    <form class="glass-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <h3><i class="fa-solid fa-paper-plane"></i> Send Project Inquiry (Direct Email)</h3>
+                        <div class="form-group">
+                            <label for="formName">Full Name *</label>
+                            <input type="text" id="formName" name="Full Name" class="form-control"
+                                placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="formEmail">Your Email *</label>
+                                <input type="email" id="formEmail" name="Sender Email" class="form-control"
+                                    placeholder="name@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="formService">Service Category</label>
+                                <select id="formService" name="Service Category" class="form-control">
+                                    <option value="Vehicle / Car Vector Art">Vehicle / Car Vector Art</option>
+                                    <option value="Brand Identity & Logo">Brand Identity & Logo</option>
+                                    <option value="Social Media Feed Kit">Social Media Feed Kit</option>
+                                    <option value="Pet & Cartoon Portrait">Pet & Cartoon Portrait</option>
+                                    <option value="Book Cover & Packaging">Book Cover & Packaging</option>
+                                    <option value="Custom Project Discussion">Custom Project Discussion</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formFile">Attach Reference Image / Photo (Optional)</label>
+                            <div class="file-upload-box" id="fileUploadBox">
+                                <input type="file" id="formFile" name="Reference Photo" accept="image/*"
+                                    class="file-input" onchange="handleFilePreview(this)">
+                                <div class="upload-placeholder" id="uploadPlaceholder">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <p><strong>Click or drag & drop image file here</strong> to upload reference photo
+                                    </p>
+                                    <span>Supported formats: JPG, PNG, WEBP (Car, Pet, Face)</span>
+                                </div>
+                                <div class="image-preview-wrapper" id="imagePreviewWrapper" style="display: none;">
+                                    <img id="imagePreview" src="" alt="Preview Reference Image">
+                                    <div class="preview-info">
+                                        <h5 id="previewFileName">filename.jpg</h5>
+                                        <span id="previewFileSize">1.2 MB</span>
+                                    </div>
+                                    <button type="button" class="remove-file-btn" onclick="removeUploadedFile(event)">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formMessage">Message Details / Short Brief *</label>
+                            <textarea id="formMessage" name="Project Brief" class="form-control" rows="4"
+                                placeholder="Tell me about your design requirements..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-glow btn-block" id="formSubmitBtn">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <span>Send & Open Gmail (studiomadex1@gmail.com)</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-top-row">
+                <div class="footer-brand">
+                    <a href="#hero" class="brand-logo">
+                        <img src="logoweb.png" alt="MadCreative Logo" class="site-logo-img">
+                        <span class="logo-text">MadCreative<span class="accent-dot">.</span></span>
+                    </a>
+                    <p>Senior Graphic Designer & Vector Specialist Studio. Dedicated to high precision, originality, and
+                        premium visual aesthetics.</p>
+                </div>
+
+                <div class="footer-social-column">
+                    <span class="footer-social-label">Follow Social Media:</span>
+                    <div class="social-icons footer-social-icons">
+                        <a href="https://www.instagram.com/monverloren/" target="_blank" rel="noopener noreferrer"
+                            title="Instagram (@monverloren)" aria-label="Instagram (@monverloren)"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.shutterstock.com/g/Monstation" target="_blank" rel="noopener noreferrer"
+                            title="Shutterstock Portfolio (@Monstation)"
+                            aria-label="Shutterstock Portfolio (@Monstation)"><i
+                                class="fa-solid fa-layer-group"></i></a>
+                        <a href="https://github.com/mamankhoiruman" target="_blank" rel="noopener noreferrer"
+                            title="GitHub (@mamankhoiruman)" aria-label="GitHub (@mamankhoiruman)"><i
+                                class="fa-brands fa-github"></i></a>
+                        <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer"
+                            title="Behance Portfolio" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+                        <a href="https://vgen.co/" target="_blank" rel="noopener noreferrer"
+                            title="VGen Commission Profile" aria-label="VGen"><i class="fa-solid fa-paintbrush"></i></a>
+                        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" title="Telegram Direct"
+                            aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 <strong>MadCreative</strong>. All Rights Reserved.</p>
+                <a href="#hero" class="back-to-top" id="backToTop" aria-label="Back to Top">
+                    <i class="fa-solid fa-chevron-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Package Order Popup Modal -->
+    <div class="package-modal" id="packageModal">
+        <div class="package-backdrop" onclick="closePackageModal()"></div>
+        <div class="package-content">
+            <button class="package-close" onclick="closePackageModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="package-header-bar">
+                <span class="package-pill"><i class="fa-solid fa-box-open"></i> Selected Service Package</span>
+                <h3 id="modalPackageTitle">Brand Identity Starter</h3>
+                <div class="package-price-badge" id="modalPackagePrice">$75 USD</div>
+            </div>
+
+            <form class="glass-form package-form" id="packageModalForm" onsubmit="handlePackageModalSubmit(event)">
+                <div class="pkg-form-left">
+                    <div class="form-group">
+                        <label for="pkgName">Full Name *</label>
+                        <input type="text" id="pkgName" class="form-control" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pkgEmail">Your Email *</label>
+                        <input type="email" id="pkgEmail" class="form-control" placeholder="name@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pkgPayment">Preferred Payment Method *</label>
+                        <select id="pkgPayment" class="form-control">
+                            <option value="PayPal / International Credit Card">💳 PayPal / International Credit Card
+                            </option>
+                            <option value="Bank Transfer / QRIS (BCA / Mandiri)">🏦 Direct Bank Transfer / QRIS
+                                (Indonesia - BCA/Mandiri)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pkg-form-right">
+                    <div class="form-group">
+                        <label for="pkgFile">Attach Reference Image / Photo (Optional)</label>
+                        <div class="file-upload-box" id="pkgFileUploadBox">
+                            <input type="file" id="pkgFile" accept="image/*" class="file-input"
+                                onchange="handleModalFilePreview(this)">
+                            <div class="upload-placeholder" id="pkgUploadPlaceholder">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p><strong>Click or drag & drop photo</strong></p>
+                                <span>Supported: JPG, PNG, WEBP</span>
+                            </div>
+                            <div class="image-preview-wrapper" id="pkgImagePreviewWrapper" style="display: none;">
+                                <img id="pkgImagePreview" src="" alt="Preview Reference Image">
+                                <div class="preview-info">
+                                    <h5 id="pkgPreviewFileName">filename.jpg</h5>
+                                    <span id="pkgPreviewFileSize">1.2 MB</span>
+                                </div>
+                                <button type="button" class="remove-file-btn" onclick="removeModalUploadedFile(event)">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pkgMessage">Project Brief / Design Details *</label>
+                        <textarea id="pkgMessage" class="form-control" rows="2"
+                            placeholder="Tell MadCreative about your requirements..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="pkg-form-full">
+                    <div class="payment-policy-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div>
+                            <strong>Official Production Policy:</strong>
+                            <span>MadCreative will inspect your photo and issue your invoice. Production starts upon 50%
+                                Down Payment or 100% Upfront payment. Final vector files delivered upon full
+                                settlement.</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-glow btn-block" id="pkgSubmitBtn">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <span>Send Package Inquiry & Open Gmail</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Interactive Lightbox Modal (Multi-Image Category Gallery) -->
+    <div class="lightbox-modal" id="lightboxModal">
+        <div class="lightbox-backdrop" onclick="closeLightbox()"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="lightbox-body">
+                <div class="lightbox-img-wrapper" style="position: relative;">
+                    <span class="lightbox-counter-badge" id="lightboxCounter">Artwork 1 of 4</span>
+                    <button class="lightbox-nav-btn prev-btn" id="lightboxPrevBtn" onclick="prevLightboxImage()"
+                        aria-label="Previous Artwork">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button class="lightbox-nav-btn next-btn" id="lightboxNextBtn" onclick="nextLightboxImage()"
+                        aria-label="Next Artwork">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <img src="" id="lightboxImg" alt="Portfolio Zoom Preview">
+                </div>
+                <div class="lightbox-info">
+                    <span class="lightbox-category" id="lightboxCategory">Vector Artwork</span>
+                    <h2 class="lightbox-title" id="lightboxTitle">Artwork Title</h2>
+                    <p class="lightbox-desc" id="lightboxDesc">Detailed description of the artwork goes here.</p>
+
+                    <!-- Category Thumbnail Row -->
+                    <div class="lightbox-thumbs-container" id="lightboxThumbs">
+                        <!-- Dynamic Thumbnails inserted via JS -->
+                    </div>
+
+                    <div class="lightbox-specs">
+                        <div class="spec-item">
+                            <i class="fa-solid fa-user-check"></i>
+                            <div>
+                                <span>Designer</span>
+                                <strong>MadCreative</strong>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fa-solid fa-toolbox"></i>
+                            <div>
+                                <span>Software</span>
+                                <strong>CorelDRAW & Adobe AI</strong>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fa-solid fa-vector-square"></i>
+                            <div>
+                                <span>Format</span>
+                                <strong>100% Scalable Vector</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-glow" id="lightboxOrderBtn"
+                        onclick="orderCurrentCategoryPackage()">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Order Similar Design</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast Notification -->
+    <div class="toast-notification" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <div class="toast-text">
+            <h4>Message Sent Successfully!</h4>
+            <p>Thank you. MadCreative will get back to you within 24 hours.</p>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+
+</html>
