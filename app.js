@@ -789,12 +789,8 @@ async function handlePackageModalSubmit(e) {
 
     let fileDetailText = "";
     if (modalFileObject) {
-        let sizeStr = (modalFileObject.size / (1024 * 1024)).toFixed(2) + ' MB';
+        let sizeStr = modalFileObject.size < 1024 * 1024 ? (modalFileObject.size / 1024).toFixed(1) + ' KB' : (modalFileObject.size / (1024 * 1024)).toFixed(2) + ' MB';
         fileDetailText = `🖼️ Reference File: ${modalFileObject.name} (${sizeStr})\n`;
-        const dataUrl = await readFileAsDataUrl(modalFileObject);
-        if (dataUrl && dataUrl.length < 12000) {
-            fileDetailText += `📎 Inline Image Data: ${dataUrl}\n`;
-        }
     }
 
     const payment = document.getElementById('pkgPayment') ? document.getElementById('pkgPayment').value : 'PayPal / International Credit Card';
@@ -977,12 +973,8 @@ async function handleFormSubmit(e) {
 
     let fileDetailText = "";
     if (selectedFileObject) {
-        let sizeStr = (selectedFileObject.size / (1024 * 1024)).toFixed(2) + ' MB';
+        let sizeStr = selectedFileObject.size < 1024 * 1024 ? (selectedFileObject.size / 1024).toFixed(1) + ' KB' : (selectedFileObject.size / (1024 * 1024)).toFixed(2) + ' MB';
         fileDetailText = `🖼️ Reference File: ${selectedFileObject.name} (${sizeStr})\n`;
-        const dataUrl = await readFileAsDataUrl(selectedFileObject);
-        if (dataUrl && dataUrl.length < 12000) {
-            fileDetailText += `📎 Inline Image Data: ${dataUrl}\n`;
-        }
     }
 
     let emailBody = `Hello MadCreative,\n\n` +
