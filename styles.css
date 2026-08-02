@@ -1992,10 +1992,15 @@ a.hero-brand-card {
     border: 2px dashed rgba(16, 185, 129, 0.3);
     background: rgba(16, 185, 129, 0.03);
     border-radius: 16px;
-    padding: 20px;
+    padding: 14px;
     text-align: center;
     cursor: pointer;
     transition: var(--transition-fast);
+    overflow: hidden;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .file-upload-box:hover {
@@ -2011,6 +2016,11 @@ a.hero-brand-card {
     opacity: 0;
     cursor: pointer;
     z-index: 5;
+}
+
+.file-upload-box.has-file .file-input {
+    z-index: 1;
+    pointer-events: none;
 }
 
 .upload-placeholder i {
@@ -2030,6 +2040,99 @@ a.hero-brand-card {
 .upload-placeholder span {
     font-size: 0.78rem;
     color: var(--text-muted);
+}
+
+/* IMAGE PREVIEW WRAPPER STYLING */
+.image-preview-wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(16, 185, 129, 0.06);
+    border: 1px dashed rgba(16, 185, 129, 0.35);
+    border-radius: 12px;
+    padding: 8px 10px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    pointer-events: auto;
+    overflow: hidden;
+}
+
+.image-preview-wrapper img {
+    width: 50px;
+    height: 50px;
+    max-width: 50px;
+    max-height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1.5px solid rgba(16, 185, 129, 0.4);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    display: block;
+}
+
+.preview-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+}
+
+.preview-info h5 {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    max-width: 100%;
+    display: block;
+}
+
+.preview-info span {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    display: block;
+}
+
+.remove-file-btn {
+    position: relative;
+    z-index: 20;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: var(--transition-fast);
+    margin-left: auto;
+    pointer-events: auto;
+}
+
+.remove-file-btn:hover {
+    background: #ef4444;
+    color: #ffffff;
+    border-color: #ef4444;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 }
 
 .testimonial-header {
@@ -2421,9 +2524,10 @@ a.hero-brand-card {
 
 .package-form {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     align-items: start;
+    width: 100%;
 }
 
 .pkg-form-left,
@@ -2431,6 +2535,8 @@ a.hero-brand-card {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
+    width: 100%;
 }
 
 .pkg-form-full {
@@ -2438,6 +2544,12 @@ a.hero-brand-card {
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+@media (max-width: 640px) {
+    .package-form {
+        grid-template-columns: 1fr;
+    }
 }
 
 .package-modal.active .package-content {
@@ -4133,6 +4245,15 @@ a.hero-brand-card {
 [data-theme="dark"] .file-upload-box {
     background: rgba(16, 185, 129, 0.05) !important;
     border: 2px dashed rgba(16, 185, 129, 0.3) !important;
+}
+
+[data-theme="dark"] .image-preview-wrapper {
+    background: rgba(16, 185, 129, 0.08) !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+[data-theme="dark"] .preview-info h5 {
+    color: #ffffff !important;
 }
 
 /* Pricing Card Special Overrides */

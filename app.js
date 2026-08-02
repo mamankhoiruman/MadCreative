@@ -694,6 +694,7 @@ function closePackageModal() {
 }
 
 function handleModalFilePreview(input) {
+    const box = document.getElementById('pkgFileUploadBox');
     const placeholder = document.getElementById('pkgUploadPlaceholder');
     const wrapper = document.getElementById('pkgImagePreviewWrapper');
     const imgPreview = document.getElementById('pkgImagePreview');
@@ -714,6 +715,7 @@ function handleModalFilePreview(input) {
 
             if (placeholder) placeholder.style.display = 'none';
             if (wrapper) wrapper.style.display = 'flex';
+            if (box) box.classList.add('has-file');
         };
         reader.readAsDataURL(file);
     }
@@ -722,6 +724,7 @@ function handleModalFilePreview(input) {
 function removeModalUploadedFile(e) {
     if (e) e.stopPropagation();
     const input = document.getElementById('pkgFile');
+    const box = document.getElementById('pkgFileUploadBox');
     const placeholder = document.getElementById('pkgUploadPlaceholder');
     const wrapper = document.getElementById('pkgImagePreviewWrapper');
 
@@ -730,6 +733,7 @@ function removeModalUploadedFile(e) {
 
     if (placeholder) placeholder.style.display = 'block';
     if (wrapper) wrapper.style.display = 'none';
+    if (box) box.classList.remove('has-file');
 }
 
 function readFileAsDataUrl(file) {
@@ -882,6 +886,7 @@ async function handlePackageModalSubmit(e) {
 let selectedFileObject = null;
 
 function handleFilePreview(input) {
+    const box = document.getElementById('fileUploadBox');
     const placeholder = document.getElementById('uploadPlaceholder');
     const wrapper = document.getElementById('imagePreviewWrapper');
     const imgPreview = document.getElementById('imagePreview');
@@ -906,8 +911,9 @@ function handleFilePreview(input) {
             }
             fileSizeElem.innerText = sizeStr;
 
-            placeholder.style.display = 'none';
-            wrapper.style.display = 'flex';
+            if (placeholder) placeholder.style.display = 'none';
+            if (wrapper) wrapper.style.display = 'flex';
+            if (box) box.classList.add('has-file');
         };
         reader.readAsDataURL(file);
     }
@@ -916,6 +922,7 @@ function handleFilePreview(input) {
 function removeUploadedFile(e) {
     if (e) e.stopPropagation();
     const input = document.getElementById('formFile');
+    const box = document.getElementById('fileUploadBox');
     const placeholder = document.getElementById('uploadPlaceholder');
     const wrapper = document.getElementById('imagePreviewWrapper');
 
@@ -924,6 +931,7 @@ function removeUploadedFile(e) {
 
     if (placeholder) placeholder.style.display = 'block';
     if (wrapper) wrapper.style.display = 'none';
+    if (box) box.classList.remove('has-file');
 }
 
 async function handleFormSubmit(e) {
