@@ -793,7 +793,7 @@ async function handlePackageModalSubmit(e) {
         fileDetailText = `🖼️ Reference File: ${modalFileObject.name} (${sizeStr})\n`;
     }
 
-    const payment = document.getElementById('pkgPayment') ? document.getElementById('pkgPayment').value : 'PayPal / International Credit Card';
+    const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform";
 
     let emailBody = `Hello MadCreative,\n\n` +
                     `I would like to order the following design package:\n\n` +
@@ -801,8 +801,9 @@ async function handlePackageModalSubmit(e) {
                     `💳 Payment Preference: ${payment}\n` +
                     `📌 Full Name: ${name}\n` +
                     `✉️ Sender Email: ${email}\n` +
-                    fileDetailText +
                     `\n📝 Project Brief / Requirements:\n${message}\n\n` +
+                    `📋 GOOGLE FORM ORDER & PHOTO UPLOAD LINK:\n` +
+                    `${googleFormUrl}\n\n` +
                     `--------------------------------------------------\n` +
                     `🛡️ OFFICIAL PRODUCTION POLICY:\n` +
                     `Production starts upon 50% Down Payment or 100% Upfront via PayPal/Bank.\n` +
@@ -977,13 +978,16 @@ async function handleFormSubmit(e) {
         fileDetailText = `🖼️ Reference File: ${selectedFileObject.name} (${sizeStr})\n`;
     }
 
+    const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform";
+
     let emailBody = `Hello MadCreative,\n\n` +
                     `I would like to start a new design project:\n\n` +
                     `📌 Full Name: ${name}\n` +
                     `✉️ Sender Email: ${email}\n` +
                     `🎯 Service Category: ${service}\n` +
-                    fileDetailText +
                     `\n📝 Message Details / Brief:\n${message}\n\n` +
+                    `📋 GOOGLE FORM ORDER & PHOTO UPLOAD LINK:\n` +
+                    `${googleFormUrl}\n\n` +
                     `--------------------------------------------------\n`;
 
     // Detect mobile device

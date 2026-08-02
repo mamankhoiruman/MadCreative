@@ -794,25 +794,17 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="formFile">Attach Reference Image / Photo (Optional)</label>
-                            <div class="file-upload-box" id="fileUploadBox">
-                                <input type="file" id="formFile" name="Reference Photo" accept="image/*"
-                                    class="file-input" onchange="handleFilePreview(this)">
-                                <div class="upload-placeholder" id="uploadPlaceholder">
-                                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                                    <p><strong>Click or drag & drop image file here</strong> to upload reference photo
-                                    </p>
-                                    <span>Supported formats: JPG, PNG, WEBP (Car, Pet, Face)</span>
+                            <label>Attach Reference Photo & Full Brief (Google Form)</label>
+                            <div class="google-form-notice-box">
+                                <div class="gf-icon">
+                                    <i class="fa-solid fa-file-circle-check"></i>
                                 </div>
-                                <div class="image-preview-wrapper" id="imagePreviewWrapper" style="display: none;">
-                                    <img id="imagePreview" src="" alt="Preview Reference Image">
-                                    <div class="preview-info">
-                                        <h5 id="previewFileName">filename.jpg</h5>
-                                        <span id="previewFileSize">1.2 MB</span>
-                                    </div>
-                                    <button type="button" class="remove-file-btn" onclick="removeUploadedFile(event)">
-                                        <i class="fa-solid fa-xmark"></i>
-                                    </button>
+                                <div class="gf-content">
+                                    <h4>Upload Photo via Google Form</h4>
+                                    <p>Upload reference photos (Car, Pet, Face) & detailed brief via Google Form.</p>
+                                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform" target="_blank" rel="noopener noreferrer" class="btn-gf-link">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Google Form
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -914,24 +906,17 @@
 
                 <div class="pkg-form-right">
                     <div class="form-group">
-                        <label for="pkgFile">Attach Reference Image / Photo (Optional)</label>
-                        <div class="file-upload-box" id="pkgFileUploadBox">
-                            <input type="file" id="pkgFile" accept="image/*" class="file-input"
-                                onchange="handleModalFilePreview(this)">
-                            <div class="upload-placeholder" id="pkgUploadPlaceholder">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <p><strong>Click or drag & drop photo</strong></p>
-                                <span>Supported: JPG, PNG, WEBP</span>
+                        <label>Attach Reference Photo (Google Form)</label>
+                        <div class="google-form-notice-box">
+                            <div class="gf-icon">
+                                <i class="fa-solid fa-file-circle-check"></i>
                             </div>
-                            <div class="image-preview-wrapper" id="pkgImagePreviewWrapper" style="display: none;">
-                                <img id="pkgImagePreview" src="" alt="Preview Reference Image">
-                                <div class="preview-info">
-                                    <h5 id="pkgPreviewFileName">filename.jpg</h5>
-                                    <span id="pkgPreviewFileSize">1.2 MB</span>
-                                </div>
-                                <button type="button" class="remove-file-btn" onclick="removeModalUploadedFile(event)">
-                                    <i class="fa-solid fa-xmark"></i>
-                                </button>
+                            <div class="gf-content">
+                                <h4>Upload Photo via Google Form</h4>
+                                <p>Upload reference photos & brief details via official Google Form.</p>
+                                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform" target="_blank" rel="noopener noreferrer" class="btn-gf-link">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Google Form
+                                </a>
                             </div>
                         </div>
                     </div>
