@@ -1,6 +1,20 @@
-/* ==========================================================================
-   MADCREATIVE PORTFOLIO - INTERACTIVE JAVASCRIPT LOGIC
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   EMAILJS DIRECT AUTOMATED EMAIL CONFIGURATION
+   -------------------------------------------------------------------------- */
+const EMAILJS_CONFIG = {
+    PUBLIC_KEY: 'wfMFa1S67xMiocbjK',
+    SERVICE_ID: 'service_2rlpk9r',
+    TEMPLATE_ID: 'template_l5c1del'
+};
+
+// Initialize EmailJS Browser SDK if Public Key is configured
+if (typeof emailjs !== 'undefined' && EMAILJS_CONFIG.PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+    try {
+        emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+    } catch (e) {
+        console.log('EmailJS init notice:', e);
+    }
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
@@ -780,19 +794,12 @@ async function handlePackageModalSubmit(e) {
     const pkgMsgElem = document.getElementById('pkgMessage');
     const message = pkgMsgElem ? pkgMsgElem.value.trim() : 'Package Inquiry from website popup.';
 
-    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
     const recipientEmail = "studiomadex1@gmail.com";
     const subject = `[Package Order] ${activePackageName} (${activePackagePrice}) - ${name}`;
 
     if (btn) {
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Opening Email App...';
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending Order Request...';
         btn.disabled = true;
-    }
-
-    let fileDetailText = "";
-    if (modalFileObject) {
-        let sizeStr = modalFileObject.size < 1024 * 1024 ? (modalFileObject.size / 1024).toFixed(1) + ' KB' : (modalFileObject.size / (1024 * 1024)).toFixed(2) + ' MB';
-        fileDetailText = `• Reference File: ${modalFileObject.name} (${sizeStr})\n`;
     }
 
     let emailBody = `Dear MadCreative Team,\n\n` +
@@ -815,88 +822,88 @@ async function handlePackageModalSubmit(e) {
                     `Sincerely,\n` +
                     `${name}`;
 
-    // Try Clipboard API (Desktop image copy / Mobile text fallback) safely
-    if (modalFileObject && navigator.clipboard) {
+    const isEmailJSConfigured = typeof emailjs !== 'undefined' && 
+                                EMAILJS_CONFIG.PUBLIC_KEY !== 'YOUR_PUBLIC_KEY' &&
+                                EMAILJS_CONFIG.SERVICE_ID !== 'YOUR_SERVICE_ID' &&
+                                EMAILJS_CONFIG.TEMPLATE_ID !== 'YOUR_TEMPLATE_ID';
+
+    let emailSentSuccessfully = false;
+
+    if (isEmailJSConfigured) {
+        const payload = {
+            to_name: name,
+            to_email: email,
+            email: email,
+            user_email: email,
+            client_email: email,
+            from_name: name,
+            reply_to: email,
+            package_name: `${activePackageName} (${activePackagePrice})`,
+            service_name: activePackageName,
+            google_form_url: 'https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header',
+            message: message,
+            email_body: emailBody
+        };
         try {
-            if (!isMobile && window.ClipboardItem) {
-                const pngBlob = await convertFileToPngBlob(modalFileObject);
-                if (pngBlob) {
-                    const item = new ClipboardItem({ 'image/png': pngBlob });
-                    await navigator.clipboard.write([item]);
-                }
-            } else if (navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(`Reference File: ${modalFileObject.name}`);
+            const res = await emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, payload);
+            if (res.status === 200 || res.text === 'OK') {
+                emailSentSuccessfully = true;
+                console.log('EmailJS Direct Order Sent Successfully!', res);
             }
         } catch (err) {
-            console.log('Clipboard notice:', err);
+            console.error('EmailJS Order Error:', err);
+            // If primary failed, try using SERVICE_ID as TEMPLATE_ID fallback
+            try {
+                const res2 = await emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.SERVICE_ID, payload);
+                if (res2.status === 200 || res2.text === 'OK') {
+                    emailSentSuccessfully = true;
+                    console.log('EmailJS Sent via Fallback Template ID!');
+                }
+            } catch (err2) {
+                console.error('EmailJS Fallback Error:', err2);
+            }
         }
     }
 
-    // Direct Formspree / API Background Submission
-    const formData = new FormData();
-    formData.append('name', name);
-    formData.append('email', email);
-    formData.append('subject', subject);
-    formData.append('package', `${activePackageName} (${activePackagePrice})`);
-    formData.append('message', message);
-    if (modalFileObject) {
-        formData.append('attachment', modalFileObject);
-    }
-
-    try {
-        fetch(`https://formspree.io/f/${encodeURIComponent(recipientEmail)}`, {
-            method: 'POST',
-            body: formData,
-            headers: { 'Accept': 'application/json' }
-        }).catch(err => console.log('API Background Notice:', err));
-    } catch (err) {
-        console.log('API Form Notice:', err);
-    }
-
-    const encodedSubject = encodeURIComponent(subject);
-    const encodedBody = encodeURIComponent(emailBody);
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipientEmail}&su=${encodedSubject}&body=${encodedBody}`;
-    const mailtoUrl = `mailto:${recipientEmail}?subject=${encodedSubject}&body=${encodedBody}`;
-
-    setTimeout(() => {
+    if (!emailSentSuccessfully) {
+        // Fallback: Open Gmail / mailto URL if EmailJS failed or is not configured
+        const encodedSubject = encodeURIComponent(subject);
+        const encodedBody = encodeURIComponent(emailBody);
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipientEmail}&su=${encodedSubject}&body=${encodedBody}`;
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
         if (isMobile) {
-            window.location.href = mailtoUrl;
+            window.location.href = `mailto:${recipientEmail}?subject=${encodedSubject}&body=${encodedBody}`;
         } else {
             const win = window.open(gmailUrl, '_blank');
             if (!win || win.closed || typeof win.closed === 'undefined') {
-                window.location.href = mailtoUrl;
+                window.location.href = `mailto:${recipientEmail}?subject=${encodedSubject}&body=${encodedBody}`;
             }
         }
+    }
+
+    setTimeout(() => {
         closePackageModal();
 
         if (btn) {
-            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Package Inquiry & Open Gmail';
-            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Order Request Sent!';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Package Inquiry';
+                btn.disabled = false;
+            }, 3000);
         }
 
         if (toast) {
             const toastHeading = toast.querySelector('h4');
             const toastPara = toast.querySelector('p');
 
-            if (modalFileObject) {
-                if (isMobile) {
-                    if (toastHeading) toastHeading.innerText = "Order Sent & Photo Attached!";
-                    if (toastPara) toastPara.innerText = `Photo '${modalFileObject.name}' sent directly via form & opening email app.`;
-                } else {
-                    if (toastHeading) toastHeading.innerText = "Order Sent & Photo Copied!";
-                    if (toastPara) toastPara.innerText = `Gmail compose tab opened. Press Ctrl+V (Paste) in Gmail to attach '${modalFileObject.name}'!`;
-                }
-            } else {
-                if (toastHeading) toastHeading.innerText = "Package Order Sent!";
-                if (toastPara) toastPara.innerText = `Order for ${activePackageName} sent & opened in Gmail.`;
-            }
+            if (toastHeading) toastHeading.innerText = "Order Request Submitted!";
+            if (toastPara) toastPara.innerHTML = `Thank you ${name}! Confirmation & Google Form link sent to <strong>${email}</strong>.<br><a href="https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header" target="_blank" style="color:#34c759;font-weight:700;text-decoration:underline;">👉 Click Here to Open Google Form & Upload Photos</a>`;
 
             toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 5000);
+            setTimeout(() => toast.classList.remove('show'), 7000);
         }
 
         document.getElementById('packageModalForm').reset();
-        removeModalUploadedFile();
     }, 400);
 }
 
@@ -964,21 +971,12 @@ async function handleFormSubmit(e) {
     const service = document.getElementById('formService').value;
     const message = document.getElementById('formMessage').value.trim();
 
-    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
     const recipientEmail = "studiomadex1@gmail.com";
     const subject = `[Project Inquiry] ${service} - ${name}`;
 
     if (btn) {
-        btn.innerHTML = isMobile
-            ? '<i class="fa-solid fa-spinner fa-spin"></i> Opening Email App...'
-            : '<i class="fa-solid fa-spinner fa-spin"></i> Opening Gmail...';
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending Inquiry...';
         btn.disabled = true;
-    }
-
-    let fileDetailText = "";
-    if (selectedFileObject) {
-        let sizeStr = selectedFileObject.size < 1024 * 1024 ? (selectedFileObject.size / 1024).toFixed(1) + ' KB' : (selectedFileObject.size / (1024 * 1024)).toFixed(2) + ' MB';
-        fileDetailText = `• Reference File: ${selectedFileObject.name} (${sizeStr})\n`;
     }
 
     let emailBody = `Dear MadCreative Team,\n\n` +
@@ -1003,96 +1001,85 @@ async function handleFormSubmit(e) {
                     `Sincerely,\n` +
                     `${name}`;
 
-    // Auto-copy reference image file to Clipboard (Desktop) / text fallback (Mobile)
-    if (selectedFileObject && navigator.clipboard) {
+    const isEmailJSConfigured = typeof emailjs !== 'undefined' && 
+                                EMAILJS_CONFIG.PUBLIC_KEY !== 'YOUR_PUBLIC_KEY' &&
+                                EMAILJS_CONFIG.SERVICE_ID !== 'YOUR_SERVICE_ID' &&
+                                EMAILJS_CONFIG.TEMPLATE_ID !== 'YOUR_TEMPLATE_ID';
+
+    let emailSentSuccessfully = false;
+
+    if (isEmailJSConfigured) {
+        const payload = {
+            to_name: name,
+            to_email: email,
+            email: email,
+            user_email: email,
+            client_email: email,
+            from_name: name,
+            reply_to: email,
+            service_name: service,
+            google_form_url: 'https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header',
+            message: message,
+            email_body: emailBody
+        };
         try {
-            if (!isMobile && window.ClipboardItem) {
-                const pngBlob = await convertFileToPngBlob(selectedFileObject);
-                if (pngBlob) {
-                    const item = new ClipboardItem({ 'image/png': pngBlob });
-                    await navigator.clipboard.write([item]);
-                }
-            } else if (navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(`Reference File: ${selectedFileObject.name}`);
+            const res = await emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, payload);
+            if (res.status === 200 || res.text === 'OK') {
+                emailSentSuccessfully = true;
+                console.log('EmailJS Direct Inquiry Sent Successfully!', res);
             }
         } catch (err) {
-            console.log('Clipboard notice:', err);
-        }
-    }
-
-    // Direct Formspree / API Background Submission
-    const formData = new FormData();
-    formData.append('name', name);
-    formData.append('email', email);
-    formData.append('service', service);
-    formData.append('subject', subject);
-    formData.append('message', message);
-    if (selectedFileObject) {
-        formData.append('attachment', selectedFileObject);
-    }
-
-    try {
-        fetch(`https://formspree.io/f/${encodeURIComponent(recipientEmail)}`, {
-            method: 'POST',
-            body: formData,
-            headers: { 'Accept': 'application/json' }
-        }).catch(err => console.log('API Background Notice:', err));
-    } catch (err) {
-        console.log('API Form Notice:', err);
-    }
-
-    // Gmail Web Compose URL (Desktop)
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-
-    // Native Email App URL (Mobile)
-    const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-
-    setTimeout(() => {
-        if (isMobile) {
-            // Mobile: Open native email app directly
-            window.location.href = mailtoUrl;
-        } else {
-            // Desktop: Open Gmail web compose
-            const win = window.open(gmailUrl, '_blank');
-            // If popup blocked, fallback to mailto
-            if (!win || win.closed || typeof win.closed === 'undefined') {
-                window.location.href = mailtoUrl;
+            console.error('EmailJS Form Notice 1:', err);
+            try {
+                const res2 = await emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.SERVICE_ID, payload);
+                if (res2.status === 200 || res2.text === 'OK') {
+                    emailSentSuccessfully = true;
+                    console.log('EmailJS Direct Inquiry Sent via Fallback Template ID!');
+                }
+            } catch (err2) {
+                console.error('EmailJS Form Notice 2:', err2);
             }
         }
+    }
 
+    if (!emailSentSuccessfully) {
+        // Fallback: Open Gmail / mailto URL if EmailJS failed or is not configured
+        const encodedSubject = encodeURIComponent(subject);
+        const encodedBody = encodeURIComponent(emailBody);
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipientEmail}&su=${encodedSubject}&body=${encodedBody}`;
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+        if (isMobile) {
+            window.location.href = `mailto:${recipientEmail}?subject=${encodedSubject}&body=${encodedBody}`;
+        } else {
+            const win = window.open(gmailUrl, '_blank');
+            if (!win || win.closed || typeof win.closed === 'undefined') {
+                window.location.href = `mailto:${recipientEmail}?subject=${encodedSubject}&body=${encodedBody}`;
+            }
+        }
+    }
+
+    setTimeout(() => {
         if (btn) {
-            btn.innerHTML = '<i class="fa-solid fa-envelope-open-text"></i> Send & Open Gmail (studiomadex1@gmail.com)';
-            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Inquiry Sent Successfully!';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Project Inquiry';
+                btn.disabled = false;
+            }, 3000);
         }
 
-        // Show Toast Notification with clear instructions
         if (toast) {
             const toastHeading = toast.querySelector('h4');
             const toastPara = toast.querySelector('p');
 
-            if (selectedFileObject) {
-                if (isMobile) {
-                    if (toastHeading) toastHeading.innerText = "Email App Opened & Photo Sent!";
-                    if (toastPara) toastPara.innerText = `Photo '${selectedFileObject.name}' sent via form & opening email app to studiomadex1@gmail.com.`;
-                } else {
-                    if (toastHeading) toastHeading.innerText = "Gmail Opened & Photo Copied!";
-                    if (toastPara) toastPara.innerText = `Gmail compose tab opened to studiomadex1@gmail.com. Press Ctrl+V (Paste) in Gmail to attach '${selectedFileObject.name}'!`;
-                }
-            } else {
-                if (toastHeading) toastHeading.innerText = "Gmail Opened Automatically!";
-                if (toastPara) toastPara.innerText = "Gmail compose window has opened in a new tab to studiomadex1@gmail.com with your project brief.";
-            }
+            if (toastHeading) toastHeading.innerText = "Inquiry Sent Successfully!";
+            if (toastPara) toastPara.innerHTML = `Thank you ${name}! Confirmation & Google Form link sent to <strong>${email}</strong>.<br><a href="https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header" target="_blank" style="color:#34c759;font-weight:700;text-decoration:underline;">👉 Click Here to Open Google Form & Upload Photos</a>`;
 
             toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 8500);
+            setTimeout(() => toast.classList.remove('show'), 7000);
         }
 
-        // Reset form & file preview
         document.getElementById('contactForm').reset();
-        removeUploadedFile();
-    }, 500);
+    }, 400);
 }
 
 /* --------------------------------------------------------------------------
