@@ -812,19 +812,34 @@ async function handlePackageModalSubmit(e) {
                     `Production starts upon 50% Down Payment or 100% Upfront via PayPal/Bank.\n` +
                     `Final vector master files delivered upon full settlement.\n\n`;
 
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
     if (modalFileObject) {
-        emailBody += `💡 NOTE: Your reference photo '${modalFileObject.name}' has been copied to your Clipboard!\n• Desktop: Press Ctrl+V (Paste) in Gmail to attach.\n• Mobile: Tap & hold to 'Paste' (Tempel) or tap the Paperclip 📎 icon in Gmail to attach '${modalFileObject.name}'.`;
+        if (isMobile) {
+            emailBody += `💡 NOTE: Reference photo '${modalFileObject.name}' is attached & sent directly to studio email via background form.\n• Tap the Paperclip 📎 icon in your email app if you wish to attach extra photos.`;
+        } else {
+            emailBody += `💡 NOTE: Your reference photo '${modalFileObject.name}' has been copied to your Clipboard!\n• Desktop: Press Ctrl+V (Paste) in Gmail to attach.`;
+        }
     }
 
-    if (modalFileObject && navigator.clipboard && window.ClipboardItem) {
-        try {
-            const pngBlob = await convertFileToPngBlob(modalFileObject);
-            if (pngBlob) {
-                const item = new ClipboardItem({ 'image/png': pngBlob });
-                await navigator.clipboard.write([item]);
+    // Try Clipboard API (Desktop image copy / Mobile text fallback)
+    if (modalFileObject && navigator.clipboard) {
+        if (!isMobile && window.ClipboardItem) {
+            try {
+                const pngBlob = await convertFileToPngBlob(modalFileObject);
+                if (pngBlob) {
+                    const item = new ClipboardItem({ 'image/png': pngBlob });
+                    await navigator.clipboard.write([item]);
+                }
+            } catch (err) {
+                console.log('Desktop clipboard copy notice:', err);
             }
-        } catch (err) {
-            console.log('Clipboard copy note:', err);
+        } else if (navigator.clipboard.writeText) {
+            try {
+                await navigator.clipboard.writeText(`Reference File: ${modalFileObject.name}`);
+            } catch (err) {
+                console.log('Mobile text clipboard notice:', err);
+            }
         }
     }
 
@@ -853,7 +868,6 @@ async function handlePackageModalSubmit(e) {
     const encodedBody = encodeURIComponent(emailBody);
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipientEmail}&su=${encodedSubject}&body=${encodedBody}`;
     const mailtoUrl = `mailto:${recipientEmail}?subject=${encodedSubject}&body=${encodedBody}`;
-    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
     setTimeout(() => {
         if (isMobile) {
@@ -869,8 +883,22 @@ async function handlePackageModalSubmit(e) {
         }
 
         if (toast) {
-            toast.querySelector('h4').innerText = "Package Order Sent!";
-            toast.querySelector('p').innerText = `Order for ${activePackageName} sent & opened in Gmail.`;
+            const toastHeading = toast.querySelector('h4');
+            const toastPara = toast.querySelector('p');
+
+            if (modalFileObject) {
+                if (isMobile) {
+                    if (toastHeading) toastHeading.innerText = "Order Sent & Photo Attached!";
+                    if (toastPara) toastPara.innerText = `Photo '${modalFileObject.name}' sent directly via form & opening email app.`;
+                } else {
+                    if (toastHeading) toastHeading.innerText = "Order Sent & Photo Copied!";
+                    if (toastPara) toastPara.innerText = `Gmail compose tab opened. Press Ctrl+V (Paste) in Gmail to attach '${modalFileObject.name}'!`;
+                }
+            } else {
+                if (toastHeading) toastHeading.innerText = "Package Order Sent!";
+                if (toastPara) toastPara.innerText = `Order for ${activePackageName} sent & opened in Gmail.`;
+            }
+
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 5000);
         }
@@ -966,20 +994,35 @@ async function handleFormSubmit(e) {
                     `\n📝 Message Details / Brief:\n${message}\n\n` +
                     `--------------------------------------------------\n`;
 
+    // Detect mobile device
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
     if (selectedFileObject) {
-        emailBody += `💡 NOTE: Your reference photo '${selectedFileObject.name}' has been copied to your Clipboard!\n• Desktop: Press Ctrl+V (Paste) in Gmail to attach.\n• Mobile: Tap & hold to 'Paste' (Tempel) or tap the Paperclip 📎 icon in Gmail to attach '${selectedFileObject.name}'.`;
+        if (isMobile) {
+            emailBody += `💡 NOTE: Reference photo '${selectedFileObject.name}' is attached & sent directly to studio email via background form.\n• Tap the Paperclip 📎 icon in your email app if you wish to attach extra photos.`;
+        } else {
+            emailBody += `💡 NOTE: Your reference photo '${selectedFileObject.name}' has been copied to your Clipboard!\n• Desktop: Press Ctrl+V (Paste) in Gmail to attach.`;
+        }
     }
 
-    // Auto-copy reference image file to Clipboard for instant Ctrl+V Paste in Gmail
-    if (selectedFileObject && navigator.clipboard && window.ClipboardItem) {
-        try {
-            const pngBlob = await convertFileToPngBlob(selectedFileObject);
-            if (pngBlob) {
-                const item = new ClipboardItem({ 'image/png': pngBlob });
-                await navigator.clipboard.write([item]);
+    // Auto-copy reference image file to Clipboard (Desktop) / text fallback (Mobile)
+    if (selectedFileObject && navigator.clipboard) {
+        if (!isMobile && window.ClipboardItem) {
+            try {
+                const pngBlob = await convertFileToPngBlob(selectedFileObject);
+                if (pngBlob) {
+                    const item = new ClipboardItem({ 'image/png': pngBlob });
+                    await navigator.clipboard.write([item]);
+                }
+            } catch (err) {
+                console.log('Desktop clipboard copy notice:', err);
             }
-        } catch (err) {
-            console.log('Clipboard copy note:', err);
+        } else if (navigator.clipboard.writeText) {
+            try {
+                await navigator.clipboard.writeText(`Reference File: ${selectedFileObject.name}`);
+            } catch (err) {
+                console.log('Mobile text clipboard notice:', err);
+            }
         }
     }
 
@@ -1003,9 +1046,6 @@ async function handleFormSubmit(e) {
     } catch (err) {
         console.log('API Form Notice:', err);
     }
-
-    // Detect mobile device
-    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
     // Gmail Web Compose URL (Desktop)
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
@@ -1044,8 +1084,13 @@ async function handleFormSubmit(e) {
             const toastPara = toast.querySelector('p');
 
             if (selectedFileObject) {
-                if (toastHeading) toastHeading.innerText = "Gmail Opened & Photo Copied!";
-                if (toastPara) toastPara.innerText = `Gmail compose tab opened to studiomadex1@gmail.com. Press Ctrl+V (Paste) in Gmail to attach '${selectedFileObject.name}'!`;
+                if (isMobile) {
+                    if (toastHeading) toastHeading.innerText = "Email App Opened & Photo Sent!";
+                    if (toastPara) toastPara.innerText = `Photo '${selectedFileObject.name}' sent via form & opening email app to studiomadex1@gmail.com.`;
+                } else {
+                    if (toastHeading) toastHeading.innerText = "Gmail Opened & Photo Copied!";
+                    if (toastPara) toastPara.innerText = `Gmail compose tab opened to studiomadex1@gmail.com. Press Ctrl+V (Paste) in Gmail to attach '${selectedFileObject.name}'!`;
+                }
             } else {
                 if (toastHeading) toastHeading.innerText = "Gmail Opened Automatically!";
                 if (toastPara) toastPara.innerText = "Gmail compose window has opened in a new tab to studiomadex1@gmail.com with your project brief.";
