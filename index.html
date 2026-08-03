@@ -60,7 +60,8 @@
                     <li><a href="#about" class="nav-link">About</a></li>
                     <li><a href="#pricing" class="nav-link">Pricing</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
-                    <li><a href="javascript:void(0)" onclick="openTrackOrderModal()" class="nav-link"><i class="fa-solid fa-magnifying-glass-location"></i> Track Order</a></li>
+                    <li><a href="javascript:void(0)" onclick="openTrackOrderModal()" class="nav-link"><i
+                                class="fa-solid fa-magnifying-glass-location"></i> Track Order</a></li>
                 </ul>
             </nav>
 
@@ -1081,7 +1082,8 @@
 
                     <div class="upload-progress-container" id="paymentUploadProgressContainer" style="display: none;">
                         <div class="upload-progress-header">
-                            <span id="uploadProgressStatusText"><i class="fa-solid fa-spinner fa-spin"></i> Submitting & uploading order files...</span>
+                            <span id="uploadProgressStatusText"><i class="fa-solid fa-spinner fa-spin"></i> Submitting &
+                                uploading order files...</span>
                             <span id="uploadProgressPercentageText">0%</span>
                         </div>
                         <div class="upload-progress-track">
@@ -1096,7 +1098,8 @@
                     </div>
 
                     <div class="confirm-actions">
-                        <button type="button" class="btn btn-secondary" id="backPaymentConfirmBtn" onclick="goToOrderStep(2)">
+                        <button type="button" class="btn btn-secondary" id="backPaymentConfirmBtn"
+                            onclick="goToOrderStep(2)">
                             <i class="fa-solid fa-arrow-left"></i> Back
                         </button>
                         <button type="submit" class="btn btn-success btn-glow" id="submitPaymentConfirmBtn">
@@ -1138,7 +1141,8 @@
 
                 <div class="verification-notice">
                     <i class="fa-solid fa-circle-info"></i>
-                    <p id="finalSuccessMsg">Your payment confirmation has been received successfully. We will verify your payment manually and notify you by email once your order enters production.</p>
+                    <p id="finalSuccessMsg">Your payment confirmation has been received successfully. We will verify
+                        your payment manually and notify you by email once your order enters production.</p>
                 </div>
 
                 <div class="next-updates-card">
@@ -1164,13 +1168,17 @@
                 </div>
 
                 <div class="success-actions" style="display: flex; flex-direction: column; gap: 10px;">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header" target="_blank" class="btn btn-primary btn-glow btn-block" style="text-decoration: none; text-align: center;">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header"
+                        target="_blank" class="btn btn-primary btn-glow btn-block"
+                        style="text-decoration: none; text-align: center;">
                         <i class="fa-solid fa-file-pen"></i> Fill Out Brief & Upload Photos (Google Form)
                     </a>
-                    <button type="button" class="btn btn-outline btn-block" onclick="closePackageModal(); openTrackOrderModal();">
+                    <button type="button" class="btn btn-outline btn-block"
+                        onclick="closePackageModal(); openTrackOrderModal();">
                         <i class="fa-solid fa-magnifying-glass-location"></i> Track Order Status
                     </button>
-                    <button type="button" class="btn btn-secondary btn-block" onclick="closePackageModal()" style="opacity: 0.85;">
+                    <button type="button" class="btn btn-secondary btn-block" onclick="closePackageModal()"
+                        style="opacity: 0.85;">
                         <i class="fa-solid fa-check"></i> Return to Website
                     </button>
                 </div>
@@ -1254,7 +1262,9 @@
 
             <div class="track-search-box">
                 <div class="form-group" style="margin-bottom: 12px;">
-                    <input type="text" id="trackOrderIdInput" class="form-control" placeholder="Enter Order ID (e.g. MC-24003)" style="text-align: center; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                    <input type="text" id="trackOrderIdInput" class="form-control"
+                        placeholder="Enter Order ID (e.g. MC-24003)"
+                        style="text-align: center; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
                 </div>
                 <button type="button" class="btn btn-primary btn-glow btn-block" onclick="handleTrackOrderSearch()">
                     <i class="fa-solid fa-magnifying-glass"></i> Search Order Status
