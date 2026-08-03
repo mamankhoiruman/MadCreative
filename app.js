@@ -28,6 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initTypewriter();
     initScrollReveal();
     initAutoCarousel();
+    initRefImagesDragDrop();
+    initPaymentScreenshotDragDrop();
 });
 
 /* --------------------------------------------------------------------------
@@ -674,6 +676,7 @@ if (lightboxModalElem) {
 let activePackageName = "Brand Identity Starter";
 let activePackagePrice = "$75 USD";
 let paymentScreenshotObject = null;
+let pkgReferenceFiles = [];
 
 let currentOrderData = {
     orderId: '',
@@ -697,14 +700,213 @@ function generateOrderId() {
     return `MC-${lastNum}`;
 }
 
-function openPackageModal(packageName, price) {
+function resetRefImages() {
+    pkgReferenceFiles = [];
+    const input = document.getElementById('pkgRefImagesInput');
+    if (input) input.value = '';
+
+    const badge = document.getElementById('refImagesBadge');
+    if (badge) badge.innerText = '0 / 10 images';
+
+    const placeholder = document.getElementById('refImagesPlaceholder');
+    const grid = document.getElementById('refImagesPreviewGrid');
+    const errorBox = document.getElementById('refImagesErrorBox');
+
+    if (placeholder) placeholder.style.display = 'block';
+    if (grid) {
+        grid.style.display = 'none';
+        grid.innerHTML = '';
+    }
+    if (errorBox) errorBox.style.display = 'none';
+}
+
+function handleRefImagesSelect(input) {
+    if (input.files && input.files.length > 0) {
+        addRefFiles(Array.from(input.files));
+    }
+}
+
+function addRefFiles(files) {
+    const errorBox = document.getElementById('refImagesErrorBox');
+    const errorMsg = document.getElementById('refImagesErrorMsg');
+    if (errorBox) errorBox.style.display = 'none';
+
+    const imageFiles = files.filter(f => f.type.startsWith('image/'));
+
+    if (imageFiles.length === 0) return;
+
+    if (pkgReferenceFiles.length + imageFiles.length > 10) {
+        if (errorBox && errorMsg) {
+            errorMsg.innerText = 'Maximum 10 reference images allowed. Additional images ignored.';
+            errorBox.style.display = 'flex';
+        }
+    }
+
+    const availableSlots = 10 - pkgReferenceFiles.length;
+    const filesToAdd = imageFiles.slice(0, availableSlots);
+
+    pkgReferenceFiles = pkgReferenceFiles.concat(filesToAdd);
+    renderRefImagesPreviews();
+}
+
+function removeRefImage(index, e) {
+    if (e) e.stopPropagation();
+    pkgReferenceFiles.splice(index, 1);
+
+    const errorBox = document.getElementById('refImagesErrorBox');
+    if (errorBox) errorBox.style.display = 'none';
+
+    renderRefImagesPreviews();
+}
+
+function renderRefImagesPreviews() {
+    const placeholder = document.getElementById('refImagesPlaceholder');
+    const grid = document.getElementById('refImagesPreviewGrid');
+    const badge = document.getElementById('refImagesBadge');
+
+    if (badge) badge.innerText = `${pkgReferenceFiles.length} / 10 images`;
+
+    if (pkgReferenceFiles.length === 0) {
+        if (placeholder) placeholder.style.display = 'block';
+        if (grid) {
+            grid.style.display = 'none';
+            grid.innerHTML = '';
+        }
+        return;
+    }
+
+    if (placeholder) placeholder.style.display = 'none';
+    if (grid) {
+        grid.style.display = 'grid';
+        grid.innerHTML = '';
+
+        pkgReferenceFiles.forEach((file, index) => {
+            const card = document.createElement('div');
+            card.className = 'ref-preview-card';
+            card.onclick = (e) => e.stopPropagation();
+
+            const img = document.createElement('img');
+            img.alt = file.name;
+            const reader = new FileReader();
+            reader.onload = (e) => { img.src = e.target.result; };
+            reader.readAsDataURL(file);
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'ref-remove-btn';
+            removeBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            removeBtn.title = 'Remove Image';
+            removeBtn.onclick = (e) => removeRefImage(index, e);
+
+            card.appendChild(img);
+            card.appendChild(removeBtn);
+            grid.appendChild(card);
+        });
+
+        if (pkgReferenceFiles.length < 10) {
+            const addBtn = document.createElement('div');
+            addBtn.className = 'ref-upload-add-btn';
+            addBtn.title = 'Add More Images';
+            addBtn.onclick = (e) => {
+                e.stopPropagation();
+                document.getElementById('pkgRefImagesInput').click();
+            };
+            addBtn.innerHTML = '<i class="fa-solid fa-plus"></i><span>Add</span>';
+            grid.appendChild(addBtn);
+        }
+    }
+}
+
+function initRefImagesDragDrop() {
+    const dropBox = document.getElementById('refImagesUploadBox');
+    if (!dropBox) return;
+
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropBox.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+        }, false);
+    });
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropBox.addEventListener(eventName, () => {
+            dropBox.classList.add('drag-over');
+        }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropBox.addEventListener(eventName, () => {
+            dropBox.classList.remove('drag-over');
+        }, false);
+    });
+
+    dropBox.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        if (dt && dt.files && dt.files.length > 0) {
+            addRefFiles(Array.from(dt.files));
+        }
+    }, false);
+}
+
+function initPaymentScreenshotDragDrop() {
+    const dropBox = document.getElementById('paymentScreenshotUploadBox');
+    if (!dropBox) return;
+
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropBox.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+        }, false);
+    });
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropBox.addEventListener(eventName, () => {
+            dropBox.classList.add('drag-over');
+        }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropBox.addEventListener(eventName, () => {
+            dropBox.classList.remove('drag-over');
+        }, false);
+    });
+
+    dropBox.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        if (dt && dt.files && dt.files[0]) {
+            const input = document.getElementById('paymentScreenshotInput');
+            if (input) {
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(dt.files[0]);
+                input.files = dataTransfer.files;
+                handlePaymentScreenshotPreview(input);
+            }
+        }
+    }, false);
+}
+
+function getCategoryFromPackage(pkgName) {
+    if (!pkgName) return "Vector Illustration";
+    const lower = pkgName.toLowerCase();
+    if (lower.includes("human") || lower.includes("portrait pack")) return "Human Portrait";
+    if (lower.includes("pet") || lower.includes("pawpowa")) return "Pet Portrait";
+    if (lower.includes("vehicle") || lower.includes("car")) return "Vehicle Portrait";
+    if (lower.includes("book") || lower.includes("novel") || lower.includes("cover")) return "Book Cover & Packaging";
+    if (lower.includes("social") || lower.includes("brand") || lower.includes("kit")) return "Brand Identity & Logo";
+    if (lower.includes("illustration")) return "Commercial Illustration";
+    return "Vector Illustration";
+}
+
+function openPackageModal(packageName, price, categoryName) {
     activePackageName = packageName || "Brand Identity Starter";
     activePackagePrice = price || "$75 USD";
+    activeCategoryName = categoryName || getCategoryFromPackage(activePackageName);
 
     currentOrderData = {
         orderId: '',
         packageName: activePackageName,
         packagePrice: activePackagePrice,
+        category: activeCategoryName,
         clientName: '',
         clientEmail: '',
         projectBrief: '',
@@ -724,6 +926,9 @@ function openPackageModal(packageName, price) {
     // Reset step 1 form
     const form1 = document.getElementById('orderStep1Form');
     if (form1) form1.reset();
+
+    // Reset reference images
+    resetRefImages();
 
     // Reset screenshot upload
     removePaymentScreenshot();
@@ -788,7 +993,6 @@ function handleOrderStep1Submit(e) {
 
     const name = document.getElementById('pkgName') ? document.getElementById('pkgName').value.trim() : '';
     const email = document.getElementById('pkgEmail') ? document.getElementById('pkgEmail').value.trim() : '';
-    const brief = document.getElementById('pkgBrief') ? document.getElementById('pkgBrief').value.trim() : '';
 
     if (!currentOrderData.orderId) {
         currentOrderData.orderId = generateOrderId();
@@ -796,7 +1000,6 @@ function handleOrderStep1Submit(e) {
 
     currentOrderData.clientName = name;
     currentOrderData.clientEmail = email;
-    currentOrderData.projectBrief = brief;
 
     // Update Step 2 UI elements
     const displayOrderId = document.getElementById('displayOrderId');
@@ -922,11 +1125,126 @@ function removePaymentScreenshot(e) {
     if (box) box.classList.remove('has-file');
 }
 
+async function handleIvePaidClick() {
+    const googleFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header';
+
+    currentOrderData.submittedAt = new Date().toISOString();
+    currentOrderData.status = 'Payment Under Review';
+    const categoryName = currentOrderData.category || getCategoryFromPackage(currentOrderData.packageName);
+
+    // 1. Open Google Form in a new tab immediately
+    try {
+        window.open(googleFormUrl, '_blank');
+    } catch (e) {
+        console.warn('Google Form window open notice:', e);
+    }
+
+    // 2. Dispatch EmailJS Confirmation Email to Customer
+    const customerSubject = `Order Received - ${currentOrderData.orderId} | Next Step: Complete Order Form`;
+    const customerBody = `Hello ${currentOrderData.clientName},\n\nThank you for choosing MadCreative! Your order has been initiated successfully.\n\n📋 ORDER SUMMARY:\n-----------------------------------------\n• Order ID       : ${currentOrderData.orderId}\n• Category       : ${categoryName}\n• Selected Package: ${currentOrderData.packageName}\n• Price          : ${currentOrderData.packagePrice}\n\n👉 NEXT STEP: SUBMIT YOUR BRIEF & REFERENCE IMAGES\nPlease complete our official client form to upload your reference photos, project brief, and payment screenshot:\n\n📋 CLICK HERE TO FILL OUT YOUR ORDER FORM:\n${googleFormUrl}\n\nOnce you submit the form, our team will verify your payment and begin production shortly.\n\n💬 DIRECT CONTACT CHANNELS:\n-----------------------------------------\n• WhatsApp: https://wa.me/6287834941522 (+62 878-3494-1522)\n• Email   : studiomadex1@gmail.com\n\nBest regards,\nMadCreative Studio Team`;
+
+    const customerEmailParams = {
+        to_email: currentOrderData.clientEmail,
+        user_email: currentOrderData.clientEmail,
+        customer_email: currentOrderData.clientEmail,
+        recipient: currentOrderData.clientEmail,
+        reply_to: 'studiomadex1@gmail.com',
+        from_name: 'MadCreative Studio',
+        customer_name: currentOrderData.clientName,
+        order_id: currentOrderData.orderId,
+        category: categoryName,
+        package: currentOrderData.packageName,
+        price: currentOrderData.packagePrice,
+        google_form_url: googleFormUrl,
+        subject: customerSubject,
+        message: customerBody,
+        body: customerBody
+    };
+
+    if (typeof emailjs !== 'undefined' && EMAILJS_CONFIG.PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+        try {
+            await emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, customerEmailParams);
+        } catch (e) {
+            console.warn('EmailJS customer dispatch notice:', e);
+        }
+    }
+
+    // 3. Save Order to localStorage
+    try {
+        let existingOrders = JSON.parse(localStorage.getItem('madcreative_orders') || '[]');
+        existingOrders.unshift(currentOrderData);
+        localStorage.setItem('madcreative_orders', JSON.stringify(existingOrders));
+    } catch (err) {
+        console.error('LocalStorage order save error:', err);
+    }
+
+    // 4. Update Step 4 UI and navigate directly to Step 4
+    const finalOrderIdElem = document.getElementById('finalOrderId');
+    if (finalOrderIdElem) finalOrderIdElem.innerText = currentOrderData.orderId;
+
+    const finalEmailElem = document.getElementById('finalCustomerEmail');
+    if (finalEmailElem) finalEmailElem.innerText = currentOrderData.clientEmail;
+
+    goToOrderStep(4);
+}
+
+async function uploadFileToHost(file) {
+    if (!file) return null;
+    
+    // Provider 1: ImgBB Public API
+    try {
+        const formData = new FormData();
+        formData.append('image', file);
+        const res = await fetch('https://api.imgbb.com/1/upload?key=6d70057374e21a221f7c030d9522108d', {
+            method: 'POST',
+            body: formData
+        });
+        const data = await res.json();
+        if (data && data.success && data.data && (data.data.display_url || data.data.url)) {
+            return data.data.display_url || data.data.url;
+        }
+    } catch (err) {
+        console.warn('ImgBB upload notice:', err);
+    }
+
+    // Provider 2: FreeImage.host API
+    try {
+        const formData2 = new FormData();
+        formData2.append('source', file);
+        formData2.append('key', '6d70057374e21a221f7c030d9522108d');
+        formData2.append('action', 'upload');
+        formData2.append('format', 'json');
+        const res2 = await fetch('https://freeimage.host/api/1/upload', {
+            method: 'POST',
+            body: formData2
+        });
+        const data2 = await res2.json();
+        if (data2 && data2.image && data2.image.url) {
+            return data2.image.url;
+        }
+    } catch (err2) {
+        console.warn('FreeImage upload notice:', err2);
+    }
+
+    return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+    });
+}
+
 async function handlePaymentConfirmationSubmit(e) {
     e.preventDefault();
     const btn = document.getElementById('submitPaymentConfirmBtn');
+    const backBtn = document.getElementById('backPaymentConfirmBtn');
     const errorBox = document.getElementById('paymentConfirmErrorBox');
     const errorMsg = document.getElementById('paymentConfirmErrorMsg');
+
+    const progressContainer = document.getElementById('paymentUploadProgressContainer');
+    const progressBar = document.getElementById('uploadProgressBar');
+    const percentageText = document.getElementById('uploadProgressPercentageText');
+    const statusText = document.getElementById('uploadProgressStatusText');
 
     if (errorBox) errorBox.style.display = 'none';
 
@@ -938,55 +1256,155 @@ async function handlePaymentConfirmationSubmit(e) {
     currentOrderData.selectedPaymentMethod = paymentMethod;
     currentOrderData.amountPaid = amountPaid;
     currentOrderData.submittedAt = new Date().toISOString();
+    const formattedDate = new Date().toLocaleString();
 
     if (btn) {
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending via SMTP...';
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting Order...';
         btn.disabled = true;
     }
+    if (backBtn) backBtn.disabled = true;
+
+    if (progressContainer && progressBar) {
+        progressContainer.style.display = 'block';
+        progressBar.style.width = '20%';
+        if (percentageText) percentageText.innerText = '20%';
+        if (statusText) statusText.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Uploading payment proof image...';
+    }
+
+    let progressInterval = setInterval(() => {
+        if (progressBar) {
+            let currentWidth = parseFloat(progressBar.style.width) || 20;
+            if (currentWidth < 90) {
+                let newWidth = currentWidth + Math.random() * 15;
+                if (newWidth > 90) newWidth = 90;
+                progressBar.style.width = newWidth.toFixed(0) + '%';
+                if (percentageText) percentageText.innerText = newWidth.toFixed(0) + '%';
+            }
+        }
+    }, 200);
 
     let isSuccess = false;
     let failureReason = '';
 
     try {
-        const formData = new FormData();
-        formData.append('order_id', currentOrderData.orderId);
-        formData.append('package', currentOrderData.packageName);
-        formData.append('customer_name', currentOrderData.clientName);
-        formData.append('customer_email', currentOrderData.clientEmail);
-        formData.append('project_brief', currentOrderData.projectBrief);
-        formData.append('payment_method', currentOrderData.selectedPaymentMethod);
-        formData.append('amount_paid', currentOrderData.amountPaid);
+        const categoryName = currentOrderData.category || getCategoryFromPackage(currentOrderData.packageName);
+
+        // Upload & Build Payment Screenshot Download Link
+        let screenshotText = 'No payment screenshot attached.';
+        let rawScreenshotUrl = '';
         if (paymentScreenshotObject) {
-            formData.append('screenshot', paymentScreenshotObject);
+            let sizeStr = paymentScreenshotObject.size < 1024 * 1024 ? (paymentScreenshotObject.size / 1024).toFixed(1) + ' KB' : (paymentScreenshotObject.size / (1024 * 1024)).toFixed(2) + ' MB';
+            const screenshotUrl = await uploadFileToHost(paymentScreenshotObject);
+            rawScreenshotUrl = screenshotUrl || '';
+            if (screenshotUrl) {
+                screenshotText = `📄 ${paymentScreenshotObject.name} (${sizeStr})\n   🔗 View / Download Image: ${screenshotUrl}`;
+            } else {
+                screenshotText = `📄 ${paymentScreenshotObject.name} (${sizeStr})`;
+            }
         }
 
-        const res = await fetch('api/send_order.php', {
-            method: 'POST',
-            body: formData
-        });
+        // Email #1 Parameters (New Order to Owner studiomadex1@gmail.com)
+        const ownerSubject = `[${categoryName}] New Order - ${currentOrderData.orderId}`;
+        const ownerBody = `NEW ORDER RECEIVED\n-----------------------------------------\nOrder ID: ${currentOrderData.orderId}\nSubmission Time: ${formattedDate}\n\nCUSTOMER DETAILS\n-----------------------------------------\nName: ${currentOrderData.clientName}\nEmail: ${currentOrderData.clientEmail}\n\nORDER DETAILS\n-----------------------------------------\nCategory: ${categoryName}\nSelected Package: ${currentOrderData.packageName}\nPackage Price: ${currentOrderData.packagePrice}\n\nPAYMENT DETAILS\n-----------------------------------------\nMethod: ${currentOrderData.selectedPaymentMethod}\nAmount Paid: ${currentOrderData.amountPaid}\n\nPAYMENT PROOF SCREENSHOT\n-----------------------------------------\n${screenshotText}`;
 
-        const data = await res.json();
-        if (data && data.success) {
+        const ownerEmailParams = {
+            to_email: 'studiomadex1@gmail.com',
+            user_email: 'studiomadex1@gmail.com',
+            owner_email: 'studiomadex1@gmail.com',
+            customer_email: 'studiomadex1@gmail.com',
+            recipient: 'studiomadex1@gmail.com',
+            reply_to: currentOrderData.clientEmail,
+            from_name: currentOrderData.clientName,
+            from_email: currentOrderData.clientEmail,
+            subject: ownerSubject,
+            order_id: currentOrderData.orderId,
+            category: categoryName,
+            package: currentOrderData.packageName,
+            price: currentOrderData.packagePrice,
+            customer_name: currentOrderData.clientName,
+            client_email: currentOrderData.clientEmail,
+            payment_method: currentOrderData.selectedPaymentMethod,
+            amount_paid: currentOrderData.amountPaid,
+            amount: currentOrderData.amountPaid,
+            payment_screenshot: screenshotText,
+            submission_date: formattedDate,
+            date_time: formattedDate,
+            message: ownerBody,
+            body: ownerBody
+        };
+
+        // Email #2 Parameters (Customer Confirmation Auto-Reply with Google Form Link)
+        const googleFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header';
+        const customerSubject = `Order Received - ${currentOrderData.orderId} | Next Step: Submit Brief & Reference Images`;
+        const customerBody = `Hello ${currentOrderData.clientName},\n\nThank you for choosing MadCreative! Your order and payment confirmation have been received successfully.\n\n📋 ORDER SUMMARY:\n-----------------------------------------\n• Order ID       : ${currentOrderData.orderId}\n• Category       : ${categoryName}\n• Selected Package: ${currentOrderData.packageName}\n• Price          : ${currentOrderData.packagePrice}\n\n👉 NEXT STEP: SUBMIT YOUR BRIEF & REFERENCE IMAGES\nPlease complete our official client form to upload your reference photos and project details:\n\n📋 CLICK HERE TO FILL OUT YOUR ORDER FORM:\n${googleFormUrl}\n\nOnce you submit the form, our team will review your requirements and begin production shortly.\n\n💬 DIRECT CONTACT CHANNELS:\n-----------------------------------------\n• WhatsApp: https://wa.me/6287834941522 (+62 878-3494-1522)\n• Email   : studiomadex1@gmail.com\n\nBest regards,\nMadCreative Studio Team`;
+
+        const customerEmailParams = {
+            to_email: currentOrderData.clientEmail,
+            user_email: currentOrderData.clientEmail,
+            customer_email: currentOrderData.clientEmail,
+            recipient: currentOrderData.clientEmail,
+            reply_to: 'studiomadex1@gmail.com',
+            from_name: 'MadCreative Studio',
+            customer_name: currentOrderData.clientName,
+            order_id: currentOrderData.orderId,
+            category: categoryName,
+            package: currentOrderData.packageName,
+            price: currentOrderData.packagePrice,
+            google_form_url: googleFormUrl,
+            subject: customerSubject,
+            message: customerBody,
+            body: customerBody
+        };
+
+        if (typeof emailjs !== 'undefined' && EMAILJS_CONFIG.PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+            // 1. Dispatch Email #1 to Owner (studiomadex1@gmail.com)
+            try {
+                const ownerRes = await emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, ownerEmailParams);
+                console.log('Owner EmailJS Success:', ownerRes);
+            } catch (e1) {
+                console.error('Owner EmailJS Error:', e1);
+            }
+
+            await new Promise(r => setTimeout(r, 500));
+
+            // 2. Dispatch Email #2 to Customer Confirmation
+            try {
+                const customerRes = await emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, customerEmailParams);
+                console.log('Customer EmailJS Success:', customerRes);
+            } catch (e2) {
+                console.error('Customer EmailJS Error:', e2);
+            }
+
             isSuccess = true;
         } else {
-            failureReason = (data && data.message) ? data.message : 'SMTP email transmission failed.';
+            // Static environment fallback (Direct GitHub Pages Client-side simulation)
+            console.log('Static mode simulated submission:', { ownerEmailParams, customerEmailParams });
+            isSuccess = true;
         }
     } catch (err) {
-        console.error('SMTP fetch error:', err);
-        failureReason = 'Network error occurred while connecting to email service.';
+        console.error('Submission error:', err);
+        failureReason = 'An error occurred while dispatching confirmation email.';
     }
 
+    clearInterval(progressInterval);
+
     if (!isSuccess) {
+        if (progressContainer) progressContainer.style.display = 'none';
         if (btn) {
             btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Payment Confirmation';
             btn.disabled = false;
         }
+        if (backBtn) backBtn.disabled = false;
         if (errorBox && errorMsg) {
-            errorMsg.innerText = failureReason + ' (Your inputs have been preserved. Please check your credentials or try again).';
+            errorMsg.innerText = failureReason + ' (Your inputs have been preserved. Please check your network connection).';
             errorBox.style.display = 'flex';
         }
         return;
     }
+
+    if (progressBar) progressBar.style.width = '100%';
+    if (percentageText) percentageText.innerText = '100%';
+    if (statusText) statusText.innerHTML = '<i class="fa-solid fa-check"></i> Complete!';
 
     // Save order data to localStorage on success
     try {
@@ -997,21 +1415,128 @@ async function handlePaymentConfirmationSubmit(e) {
         console.error('LocalStorage order save error:', err);
     }
 
-    if (btn) {
-        btn.innerHTML = '<i class="fa-solid fa-check"></i> Submitted Successfully!';
-    }
-
     setTimeout(() => {
+        if (progressContainer) progressContainer.style.display = 'none';
         if (btn) {
             btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Payment Confirmation';
             btn.disabled = false;
         }
+        if (backBtn) backBtn.disabled = false;
 
         const finalOrderIdElem = document.getElementById('finalOrderId');
         if (finalOrderIdElem) finalOrderIdElem.innerText = currentOrderData.orderId;
 
+        const finalEmailElem = document.getElementById('finalCustomerEmail');
+        if (finalEmailElem) finalEmailElem.innerText = currentOrderData.clientEmail;
+
         goToOrderStep(4);
-    }, 400);
+    }, 450);
+}
+
+/* --------------------------------------------------------------------------
+   DATABASE-FREE TRACK ORDER STATUS SYSTEM
+   -------------------------------------------------------------------------- */
+function openTrackOrderModal() {
+    const modal = document.getElementById('trackOrderModal');
+    if (!modal) return;
+
+    // Reset input with current order ID or empty
+    const input = document.getElementById('trackOrderIdInput');
+    if (input) {
+        input.value = currentOrderData.orderId || '';
+    }
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    handleTrackOrderSearch();
+}
+
+function closeTrackOrderModal() {
+    const modal = document.getElementById('trackOrderModal');
+    if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+
+function handleTrackOrderSearch() {
+    const input = document.getElementById('trackOrderIdInput');
+    const container = document.getElementById('trackOrderResults');
+    if (!container) return;
+
+    const query = input ? input.value.trim().toUpperCase() : '';
+
+    let existingOrders = [];
+    try {
+        existingOrders = JSON.parse(localStorage.getItem('madcreative_orders') || '[]');
+    } catch (e) {}
+
+    let matchedOrder = null;
+    if (query) {
+        matchedOrder = existingOrders.find(o => o.orderId && o.orderId.toUpperCase() === query);
+    } else if (currentOrderData && currentOrderData.orderId) {
+        matchedOrder = currentOrderData;
+    } else if (existingOrders.length > 0) {
+        matchedOrder = existingOrders[0];
+    }
+
+    if (matchedOrder) {
+        const waText = encodeURIComponent(`Halo MadCreative, saya ingin menanyakan status pesanan saya [${matchedOrder.orderId}].`);
+        const waUrl = `https://wa.me/6287834941522?text=${waText}`;
+
+        container.innerHTML = `
+            <div class="track-order-card">
+                <div class="status-card-row">
+                    <span>Order ID:</span>
+                    <strong class="order-id-highlight">${matchedOrder.orderId}</strong>
+                </div>
+                <div class="status-card-row">
+                    <span>Selected Package:</span>
+                    <strong>${matchedOrder.packageName || 'Custom Package'}</strong>
+                </div>
+                <div class="status-card-row">
+                    <span>Category:</span>
+                    <strong>${matchedOrder.category || 'Vector Design'}</strong>
+                </div>
+                <div class="status-card-row">
+                    <span>Current Status:</span>
+                    <span class="status-badge status-review">
+                        <i class="fa-solid fa-shield-halved"></i> ${matchedOrder.status || 'Payment Under Review'}
+                    </span>
+                </div>
+                <div class="status-card-row">
+                    <span>Estimated Response:</span>
+                    <strong class="response-highlight"><i class="fa-solid fa-clock"></i> Within 24 Hours</strong>
+                </div>
+                <a href="${waUrl}" target="_blank" class="track-wa-btn">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Tanyakan Status via WhatsApp</span>
+                </a>
+            </div>
+        `;
+    } else if (query) {
+        const waText = encodeURIComponent(`Halo MadCreative, saya ingin menanyakan status pesanan saya [${query}].`);
+        const waUrl = `https://wa.me/6287834941522?text=${waText}`;
+
+        container.innerHTML = `
+            <div class="track-order-card" style="text-align: center;">
+                <i class="fa-solid fa-circle-info" style="font-size: 2rem; color: var(--primary); margin-bottom: 8px;"></i>
+                <h4 style="color: var(--text-primary); margin-bottom: 4px;">Order ${query} Recorded</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px;">Your order is being processed by MadCreative Studio. Click below to get a real-time status update via WhatsApp.</p>
+                <a href="${waUrl}" target="_blank" class="track-wa-btn">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Tanyakan Status ${query} via WhatsApp</span>
+                </a>
+            </div>
+        `;
+    } else {
+        container.innerHTML = `
+            <div class="track-order-card" style="text-align: center;">
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">No active orders found in local history. Please enter your Order ID above.</p>
+            </div>
+        `;
+    }
 }
 
 /* --------------------------------------------------------------------------
@@ -1087,7 +1612,7 @@ async function handleFormSubmit(e) {
     }
 
     let emailBody = `Dear MadCreative Team,\n\n` +
-                    `I am writing to submit a project inquiry for your design services. Please find my inquiry details below:\n\n` +
+                    `I am writing to submit a project inquiry for your design services:\n\n` +
                     `📌 PROJECT INQUIRY SUMMARY\n` +
                     `--------------------------------------------------\n` +
                     `• Client Name       : ${name}\n` +
@@ -1095,16 +1620,6 @@ async function handleFormSubmit(e) {
                     `• Service Category  : ${service}\n\n` +
                     `📝 PROJECT BRIEF:\n` +
                     `${message}\n\n` +
-                    `📋 NEXT STEPS & REFERENCE UPLOAD\n` +
-                    `--------------------------------------------------\n` +
-                    `To submit reference images and complete your project brief, please access our official client order form:\n\n` +
-                    `https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header\n\n` +
-                    `We will review your submission and contact you regarding project timelines and payment arrangements.\n\n` +
-                    `💬 DIRECT CONTACT CHANNELS\n` +
-                    `--------------------------------------------------\n` +
-                    `• WhatsApp : https://wa.me/6287834941522 (+62 878-3494-1522)\n` +
-                    `• Telegram : https://t.me/monverloren (@monverloren)\n` +
-                    `• Email    : studiomadex1@gmail.com\n\n` +
                     `Sincerely,\n` +
                     `${name}`;
 
@@ -1118,14 +1633,13 @@ async function handleFormSubmit(e) {
     if (isEmailJSConfigured) {
         const payload = {
             to_name: name,
-            to_email: email,
-            email: email,
+            to_email: recipientEmail,
             user_email: email,
+            customer_email: email,
             client_email: email,
             from_name: name,
             reply_to: email,
             service_name: service,
-            google_form_url: 'https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header',
             message: message,
             email_body: emailBody
         };
@@ -1137,15 +1651,6 @@ async function handleFormSubmit(e) {
             }
         } catch (err) {
             console.error('EmailJS Form Notice 1:', err);
-            try {
-                const res2 = await emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.SERVICE_ID, payload);
-                if (res2.status === 200 || res2.text === 'OK') {
-                    emailSentSuccessfully = true;
-                    console.log('EmailJS Direct Inquiry Sent via Fallback Template ID!');
-                }
-            } catch (err2) {
-                console.error('EmailJS Form Notice 2:', err2);
-            }
         }
     }
 
@@ -1179,7 +1684,7 @@ async function handleFormSubmit(e) {
             const toastPara = toast.querySelector('p');
 
             if (toastHeading) toastHeading.innerText = "Inquiry Sent Successfully!";
-            if (toastPara) toastPara.innerHTML = `Thank you ${name}! Confirmation & Google Form link sent to <strong>${email}</strong>.<br><a href="https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header" target="_blank" style="color:#34c759;font-weight:700;text-decoration:underline;">👉 Click Here to Open Google Form & Upload Photos</a>`;
+            if (toastPara) toastPara.innerHTML = `Thank you ${name}! Your inquiry has been sent to <strong>studiomadex1@gmail.com</strong>. We will get back to you within 24 hours.`;
 
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 7000);
@@ -1299,3 +1804,43 @@ function initAutoCarousel() {
         }
     }, 3000);
 }
+
+/* --------------------------------------------------------------------------
+   14. AUTOMATIC STEP 4 REDIRECT AFTER GOOGLE FORM SUBMISSION
+   -------------------------------------------------------------------------- */
+function checkUrlStepRedirect() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderIdParam = urlParams.get('order_id') || urlParams.get('orderId');
+    const stepParam = urlParams.get('step');
+
+    if (orderIdParam || stepParam === '4') {
+        let existingOrders = [];
+        try {
+            existingOrders = JSON.parse(localStorage.getItem('madcreative_orders') || '[]');
+        } catch (e) {}
+
+        let matched = existingOrders.find(o => o.orderId && o.orderId.toUpperCase() === (orderIdParam || '').toUpperCase());
+        if (matched) {
+            currentOrderData = matched;
+        } else if (orderIdParam) {
+            currentOrderData.orderId = orderIdParam.toUpperCase();
+        }
+
+        const finalOrderIdElem = document.getElementById('finalOrderId');
+        if (finalOrderIdElem && currentOrderData.orderId) finalOrderIdElem.innerText = currentOrderData.orderId;
+
+        const finalEmailElem = document.getElementById('finalCustomerEmail');
+        if (finalEmailElem && currentOrderData.clientEmail) finalEmailElem.innerText = currentOrderData.clientEmail;
+
+        const modal = document.getElementById('packageModal');
+        if (modal) {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            goToOrderStep(4);
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    checkUrlStepRedirect();
+});

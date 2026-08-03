@@ -60,6 +60,7 @@
                     <li><a href="#about" class="nav-link">About</a></li>
                     <li><a href="#pricing" class="nav-link">Pricing</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="javascript:void(0)" onclick="openTrackOrderModal()" class="nav-link"><i class="fa-solid fa-magnifying-glass-location"></i> Track Order</a></li>
                 </ul>
             </nav>
 
@@ -887,7 +888,7 @@
                 <div class="step-line" id="stepLine2"></div>
                 <div class="step-item" id="stepIndicator3">
                     <div class="step-num">3</div>
-                    <span>Confirm</span>
+                    <span>Form</span>
                 </div>
                 <div class="step-line" id="stepLine3"></div>
                 <div class="step-item" id="stepIndicator4">
@@ -915,13 +916,6 @@
                     <div class="form-group">
                         <label for="pkgEmail">Email Address *</label>
                         <input type="email" id="pkgEmail" class="form-control" placeholder="name@email.com" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="pkgBrief">Project Brief *</label>
-                        <textarea id="pkgBrief" class="form-control" rows="3"
-                            placeholder="Describe your design requirements, references, or preferences..."
-                            required></textarea>
                     </div>
 
                     <button type="submit" class="btn btn-primary btn-glow btn-block" id="continueOrderBtn">
@@ -1011,11 +1005,16 @@
                     </div>
                 </div>
 
+                <div class="payment-note-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Please complete your payment before continuing.</span>
+                </div>
+
                 <div class="payment-actions">
                     <button type="button" class="btn btn-success btn-glow btn-block btn-completed-payment"
-                        onclick="goToPaymentConfirmation()">
+                        onclick="handleIvePaidClick()">
                         <i class="fa-solid fa-circle-check"></i>
-                        <span>I've Completed the Payment</span>
+                        <span>I've Paid — Open Google Form & Complete Order</span>
                     </button>
                 </div>
             </div>
@@ -1063,7 +1062,7 @@
                                 onchange="handlePaymentScreenshotPreview(this)" required>
                             <div class="upload-placeholder" id="paymentScreenshotPlaceholder">
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <p>Click or drag transfer receipt image here</p>
+                                <p>Click or drag transfer receipt image here *</p>
                                 <span>Supports JPG, PNG, WEBP (Max 5MB)</span>
                             </div>
                             <div class="image-preview-wrapper" id="paymentScreenshotPreviewWrapper"
@@ -1080,6 +1079,16 @@
                         </div>
                     </div>
 
+                    <div class="upload-progress-container" id="paymentUploadProgressContainer" style="display: none;">
+                        <div class="upload-progress-header">
+                            <span id="uploadProgressStatusText"><i class="fa-solid fa-spinner fa-spin"></i> Submitting & uploading order files...</span>
+                            <span id="uploadProgressPercentageText">0%</span>
+                        </div>
+                        <div class="upload-progress-track">
+                            <div class="upload-progress-bar" id="uploadProgressBar"></div>
+                        </div>
+                    </div>
+
                     <div class="alert-error-box" id="paymentConfirmErrorBox" style="display: none;">
                         <i class="fa-solid fa-circle-exclamation"></i>
                         <span id="paymentConfirmErrorMsg">Failed to send payment confirmation email. Please check your
@@ -1087,7 +1096,7 @@
                     </div>
 
                     <div class="confirm-actions">
-                        <button type="button" class="btn btn-secondary" onclick="goToOrderStep(2)">
+                        <button type="button" class="btn btn-secondary" id="backPaymentConfirmBtn" onclick="goToOrderStep(2)">
                             <i class="fa-solid fa-arrow-left"></i> Back
                         </button>
                         <button type="submit" class="btn btn-success btn-glow" id="submitPaymentConfirmBtn">
@@ -1104,7 +1113,7 @@
                     <i class="fa-solid fa-circle-check"></i>
                 </div>
 
-                <h3 class="success-title">✓ Payment Confirmation Received</h3>
+                <h3 class="success-title">✔ Order Received</h3>
 
                 <div class="order-status-card">
                     <div class="status-card-row">
@@ -1112,22 +1121,57 @@
                         <strong id="finalOrderId" class="order-id-highlight">MC-24001</strong>
                     </div>
                     <div class="status-card-row">
-                        <span>Status:</span>
+                        <span>Customer Email:</span>
+                        <strong id="finalCustomerEmail" class="email-highlight">name@email.com</strong>
+                    </div>
+                    <div class="status-card-row">
+                        <span>Current Status:</span>
                         <span class="status-badge status-review">
                             <i class="fa-solid fa-shield-halved"></i> Payment Under Review
                         </span>
+                    </div>
+                    <div class="status-card-row">
+                        <span>Estimated Response:</span>
+                        <strong class="response-highlight"><i class="fa-solid fa-clock"></i> Within 24 Hours</strong>
                     </div>
                 </div>
 
                 <div class="verification-notice">
                     <i class="fa-solid fa-circle-info"></i>
-                    <p id="finalSuccessMsg">Your payment confirmation has been received successfully. We will verify it
-                        manually and contact you by email.</p>
+                    <p id="finalSuccessMsg">Your payment confirmation has been received successfully. We will verify your payment manually and notify you by email once your order enters production.</p>
                 </div>
 
-                <div class="success-actions">
-                    <button type="button" class="btn btn-primary btn-glow btn-block" onclick="closePackageModal()">
-                        <i class="fa-solid fa-check"></i> Done & Return to Website
+                <div class="next-updates-card">
+                    <h4 class="next-updates-title"><i class="fa-solid fa-list-check"></i> Next Updates</h4>
+                    <div class="next-updates-list">
+                        <div class="update-step-item active">
+                            <i class="fa-solid fa-circle-dot"></i>
+                            <span>Payment Under Review</span>
+                        </div>
+                        <div class="update-step-item">
+                            <i class="fa-regular fa-circle-check"></i>
+                            <span>Payment Verified</span>
+                        </div>
+                        <div class="update-step-item">
+                            <i class="fa-regular fa-hourglass-half"></i>
+                            <span>In Progress</span>
+                        </div>
+                        <div class="update-step-item">
+                            <i class="fa-regular fa-flag"></i>
+                            <span>Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="success-actions" style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header" target="_blank" class="btn btn-primary btn-glow btn-block" style="text-decoration: none; text-align: center;">
+                        <i class="fa-solid fa-file-pen"></i> Fill Out Brief & Upload Photos (Google Form)
+                    </a>
+                    <button type="button" class="btn btn-outline btn-block" onclick="closePackageModal(); openTrackOrderModal();">
+                        <i class="fa-solid fa-magnifying-glass-location"></i> Track Order Status
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-block" onclick="closePackageModal()" style="opacity: 0.85;">
+                        <i class="fa-solid fa-check"></i> Return to Website
                     </button>
                 </div>
             </div>
@@ -1193,6 +1237,32 @@
                         <span>Order Similar Design</span>
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track Order Modal (100% Database-Free) -->
+    <div class="package-modal" id="trackOrderModal">
+        <div class="package-backdrop" onclick="closeTrackOrderModal()"></div>
+        <div class="package-content" style="max-width: 500px;">
+            <button class="package-close" onclick="closeTrackOrderModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="step-header text-center" style="margin-bottom: 20px;">
+                <h4><i class="fa-solid fa-magnifying-glass-location"></i> Track Order Status</h4>
+                <p>Enter your Order ID to check progress or inquire via WhatsApp.</p>
+            </div>
+
+            <div class="track-search-box">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <input type="text" id="trackOrderIdInput" class="form-control" placeholder="Enter Order ID (e.g. MC-24003)" style="text-align: center; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                </div>
+                <button type="button" class="btn btn-primary btn-glow btn-block" onclick="handleTrackOrderSearch()">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Order Status
+                </button>
+            </div>
+
+            <div class="track-results-container" id="trackOrderResults" style="margin-top: 20px;">
+                <!-- Populated dynamically via JS -->
             </div>
         </div>
     </div>
