@@ -60,8 +60,6 @@
                     <li><a href="#about" class="nav-link">About</a></li>
                     <li><a href="#pricing" class="nav-link">Pricing</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
-                    <li><a href="javascript:void(0)" onclick="openTrackOrderModal()" class="nav-link"><i
-                                class="fa-solid fa-magnifying-glass-location"></i> Track Order</a></li>
                 </ul>
             </nav>
 
@@ -930,10 +928,6 @@
             <div class="order-step-container" id="orderStep2" style="display: none;">
                 <div class="order-summary-card">
                     <div class="summary-row">
-                        <span class="summary-label">Order ID</span>
-                        <strong class="summary-value order-id-highlight" id="displayOrderId">MC-24001</strong>
-                    </div>
-                    <div class="summary-row">
                         <span class="summary-label">Selected Package</span>
                         <span class="summary-value" id="displayPackageTitle">Brand Identity Starter</span>
                     </div>
@@ -1015,7 +1009,7 @@
                     <button type="button" class="btn btn-success btn-glow btn-block btn-completed-payment"
                         onclick="handleIvePaidClick()">
                         <i class="fa-solid fa-circle-check"></i>
-                        <span>I've Paid — Open Google Form & Complete Order</span>
+                        <span>I've Paid — Complete Order</span>
                     </button>
                 </div>
             </div>
@@ -1029,16 +1023,10 @@
 
                 <form class="glass-form package-form-simple" id="paymentConfirmForm"
                     onsubmit="handlePaymentConfirmationSubmit(event)">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="confirmOrderId">Order ID</label>
-                            <input type="text" id="confirmOrderId" class="form-control readonly-input" readonly>
-                        </div>
-                        <div class="form-group">
-                            <label for="confirmSenderName">Sender Name *</label>
-                            <input type="text" id="confirmSenderName" class="form-control"
-                                placeholder="Name on bank / PayPal account" required>
-                        </div>
+                    <div class="form-group">
+                        <label for="confirmSenderName">Sender Name *</label>
+                        <input type="text" id="confirmSenderName" class="form-control"
+                            placeholder="Name on bank / PayPal account" required>
                     </div>
 
                     <div class="form-row">
@@ -1120,10 +1108,6 @@
 
                 <div class="order-status-card">
                     <div class="status-card-row">
-                        <span>Order ID:</span>
-                        <strong id="finalOrderId" class="order-id-highlight">MC-24001</strong>
-                    </div>
-                    <div class="status-card-row">
                         <span>Customer Email:</span>
                         <strong id="finalCustomerEmail" class="email-highlight">name@email.com</strong>
                     </div>
@@ -1168,17 +1152,7 @@
                 </div>
 
                 <div class="success-actions" style="display: flex; flex-direction: column; gap: 10px;">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwJibn93wOE4gofdXKWhG_KwuovZfAkb-6HLgo84yS7D3Q0w/viewform?usp=header"
-                        target="_blank" class="btn btn-primary btn-glow btn-block"
-                        style="text-decoration: none; text-align: center;">
-                        <i class="fa-solid fa-file-pen"></i> Fill Out Brief & Upload Photos (Google Form)
-                    </a>
-                    <button type="button" class="btn btn-outline btn-block"
-                        onclick="closePackageModal(); openTrackOrderModal();">
-                        <i class="fa-solid fa-magnifying-glass-location"></i> Track Order Status
-                    </button>
-                    <button type="button" class="btn btn-secondary btn-block" onclick="closePackageModal()"
-                        style="opacity: 0.85;">
+                    <button type="button" class="btn btn-primary btn-glow btn-block" onclick="closePackageModal()">
                         <i class="fa-solid fa-check"></i> Return to Website
                     </button>
                 </div>
@@ -1249,33 +1223,7 @@
         </div>
     </div>
 
-    <!-- Track Order Modal (100% Database-Free) -->
-    <div class="package-modal" id="trackOrderModal">
-        <div class="package-backdrop" onclick="closeTrackOrderModal()"></div>
-        <div class="package-content" style="max-width: 500px;">
-            <button class="package-close" onclick="closeTrackOrderModal()"><i class="fa-solid fa-xmark"></i></button>
 
-            <div class="step-header text-center" style="margin-bottom: 20px;">
-                <h4><i class="fa-solid fa-magnifying-glass-location"></i> Track Order Status</h4>
-                <p>Enter your Order ID to check progress or inquire via WhatsApp.</p>
-            </div>
-
-            <div class="track-search-box">
-                <div class="form-group" style="margin-bottom: 12px;">
-                    <input type="text" id="trackOrderIdInput" class="form-control"
-                        placeholder="Enter Order ID (e.g. MC-24003)"
-                        style="text-align: center; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
-                </div>
-                <button type="button" class="btn btn-primary btn-glow btn-block" onclick="handleTrackOrderSearch()">
-                    <i class="fa-solid fa-magnifying-glass"></i> Search Order Status
-                </button>
-            </div>
-
-            <div class="track-results-container" id="trackOrderResults" style="margin-top: 20px;">
-                <!-- Populated dynamically via JS -->
-            </div>
-        </div>
-    </div>
 
     <!-- Success Toast Notification -->
     <div class="toast-notification" id="toast">
