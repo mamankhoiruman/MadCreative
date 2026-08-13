@@ -33,36 +33,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* --------------------------------------------------------------------------
-   0. DARK / LIGHT THEME TOGGLE SYSTEM
+   0. LIGHT THEME ENFORCEMENT SYSTEM
    -------------------------------------------------------------------------- */
 function initThemeToggle() {
-    const themeToggleBtn = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    if (!themeToggleBtn || !themeIcon) return;
-
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    let currentTheme = savedTheme ? savedTheme : (systemPrefersDark ? 'dark' : 'light');
-
-    function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'dark') {
-            themeIcon.className = 'fa-solid fa-sun';
-            themeToggleBtn.setAttribute('title', 'Switch to Light Mode');
-        } else {
-            themeIcon.className = 'fa-solid fa-moon';
-            themeToggleBtn.setAttribute('title', 'Switch to Dark Mode');
-        }
-        localStorage.setItem('theme', theme);
-    }
-
-    applyTheme(currentTheme);
-
-    themeToggleBtn.addEventListener('click', () => {
-        const activeTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = activeTheme === 'dark' ? 'light' : 'dark';
-        applyTheme(newTheme);
-    });
+    document.documentElement.setAttribute('data-theme', 'light');
+    localStorage.setItem('theme', 'light');
 }
 
 /* --------------------------------------------------------------------------
